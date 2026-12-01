@@ -14,6 +14,7 @@
 <meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1c2f">
+
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -64,7 +65,8 @@
 <li><strong>Transport Rules Interaction:</strong> Be aware that when <code style="background-color:#eeeeee">ForwardingSmtpAddress</code> is set via EAC, certain transport rules might not process messages as expected. For instance, rules based on the <code style="background-color:#eeeeee">X-MS-Exchange-ForwardingLoop</code> header might fail because this header is often added <em>after</em> transport rules have evaluated the message.</li>
 <li><strong>Tenant Migration Scenarios:</strong> During a tenant-to-tenant migration, leveraging <code style="background-color:#eeeeee">ForwardingSmtpAddress</code> with the <code style="background-color:#eeeeee">Set-Mailbox</code> PowerShell cmdlet on the old mailbox can ensure a copy of incoming mail continues to be delivered to the new mailbox during the transition period.</li>
 <li><strong>Remote Domain Settings:</strong> The functionality of <code style="background-color:#eeeeee">ForwardingSmtpAddress</code> is subject to the <code style="background-color:#eeeeee">AutoForwardEnabled</code> setting configured on the relevant Remote Domain. If auto-forwarding is disabled for a remote domain, external forwarding to that domain via <code style="background-color:#eeeeee">ForwardingSmtpAddress</code> will not work.</li>
-</ul><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-user-mailboxes/configure-email-forwarding" rel="noopener" target="_blank">Configure email forwarding for a mailbox in Exchange Online</a></li></ul></section></div></div>
+</ul><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-user-mailboxes/configure-email-forwarding" rel="noopener" target="_blank">Configure email forwarding for a mailbox in Exchange Online</a></li></ul></section></div>
+</div>
     <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
       <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
       <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>

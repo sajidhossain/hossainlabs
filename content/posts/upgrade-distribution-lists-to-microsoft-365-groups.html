@@ -1,0 +1,37 @@
+<div><p>Start with the group’s current purpose and eligibility. After the upgrade, check membership and mail delivery so the people who rely on the address can still use it.</p><h3 id="the-upgrade-process" style="text-align:left"><strong>The
+Upgrade Process</strong></h3><p>Tenant
+admins can upgrade DLs to Microsoft 365 Groups, but only if the DL meets
+certain criteria. Here’s how the process works:</p><ol style="text-align:left"><li><strong>Select the DL</strong>: Admins choose the DL they want
+     to upgrade in the Exchange admin center (EAC).</li><li><strong>Send Upgrade Request</strong>: Admins send an upgrade request
+     to the DL owners.</li><li><strong>Owner Decision</strong>: DL owners decide whether to
+     approve the upgrade.</li><li><strong>Complete the Upgrade</strong>: If approved, the DL is
+     converted to a Microsoft 365 Group, including all members and email
+     addresses.</li></ol><p><strong><em>Note</em></strong><em>: Only admins can start the upgrade
+process; DL owners cannot do it directly.</em></p><h3 id="finding-eligible-dls" style="text-align:left"><strong>Finding
+Eligible DLs</strong></h3><p>Use the <a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-eligibledistributiongroupformigration?view=exchange-ps" rel="noopener" target="_blank"><strong>Get-EligibleDistributionGroupForMigration</strong></a> cmdlet to
+find DLs that can be upgraded.</p><p>Get-EligibleDistributionGroupForMigration -ResultSize unlimited</p><p>This command
+lists all DLs that are eligible for upgrade.</p><h3 id="upgrading-the-dl" style="text-align:left"><strong>Upgrading
+the DL</strong></h3><p>Once you
+know which DLs are eligible, use the <a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/upgrade-distributiongroup?view=exchange-ps" rel="noopener" target="_blank"><strong>Upgrade-DistributionGroup</strong></a> cmdlet to upgrade them.</p><p><strong><em>Important</em></strong><em>: Before using this cmdlet, make sure
+there are no email address policies with the IncludeUnifiedGroupRecipients
+parameter. Remove and recreate these policies after the upgrade.</em></p><p>Upgrade-DistributionGroup -DlIdentities user@example.com</p><p>This command
+upgrades the specified DL to a Microsoft 365 Group.</p><h3 id="conditions-that-prevent-upgrade" style="text-align:left"><strong>Conditions
+That Prevent Upgrade</strong></h3><p>Some <a href="https://learn.microsoft.com/en-us/exchange/troubleshoot/groups-and-distribution-lists/cannot-upgrade-distribution-lists-to-office-365-groups#cause" rel="noopener" target="_blank"><strong>conditions</strong></a> can prevent a DL from being upgraded.
+These include:</p><ul style="text-align:left"><li>The DL is nested (part of
+     another group or has child groups).</li><li>The DL is managed on-premises.</li><li>The DL has more than 100 owners.</li><li>The DL has only members and no
+     owner.</li><li>The DL has members whose
+     RecipientTypeDetails value isn’t <em>UserMailbox</em>, <em>SharedMailbox</em>,
+     <em>TeamMailbox</em>, or <em>MailUser</em>.</li><li>The DL is a forwarding address
+     for a shared mailbox.</li><li>The DL is part of a sender
+     restriction in another DL.</li><li>The DL’s alias contains special
+     characters.</li><li>The DL is a mail-enabled
+     security group.</li><li>The DL is a dynamic distribution
+     group.</li><li>The DL was converted to a room
+     list.</li></ul><ul type="disc">
+</ul><p>These issues
+must be resolved before the DL can be upgraded.</p><h3 id="troubleshooting-upgrade-failures" style="text-align:left"><strong>Troubleshooting
+Upgrade Failures</strong></h3><p>If a DL
+fails to upgrade and no feedback is provided, use the PowerShell script <a href="https://microsoft.github.io/CSS-Exchange/M365/DLT365Groupsupgrade/" rel="noopener" target="_blank"><strong>DLT365Groupsupgrade</strong></a>. This script checks for any
+issues that might block the upgrade. By following the modifications suggested
+by the script, you should be able to successfully migrate.</p><ul type="disc">
+</ul><ul style="background-image:none;border-color:rgba(0, 0, 0, 0.9);border-style:none;border-width:0px;color:rgba(0, 0, 0, 0.9);font-size:16px;margin:0px;padding:0px"></ul><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-distribution-groups/upgrade-distribution-lists" rel="noopener" target="_blank">Upgrade Distribution Lists to Microsoft 365 Groups</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-eligibledistributiongroupformigration?view=exchange-ps" rel="noopener" target="_blank">Get-EligibleDistributionGroupForMigration</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/upgrade-distributiongroup?view=exchange-ps" rel="noopener" target="_blank">Upgrade-DistributionGroup</a></li><li><a href="https://learn.microsoft.com/en-us/exchange/troubleshoot/groups-and-distribution-lists/cannot-upgrade-distribution-lists-to-office-365-groups" rel="noopener" target="_blank">conditions</a></li></ul></section></div>

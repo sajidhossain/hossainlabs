@@ -1,15 +1,17 @@
-"""Build the Hossain Labs static site into ./dist from the Blogger export."""
+"""Build the Hossain Labs static site into ./public from ./content.
+
+Each article is one HTML file in content/posts/<slug>.html, listed with its title,
+description, dates and topics in content/posts.json. Run:  python3 builder/build.py
+"""
 import json, os, shutil, html, re, sys
 from datetime import datetime
 from email.utils import format_datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from content import *          # noqa
-from clean import clean_post
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(ROOT, "..", "data", "hossainlabs-content.json")
+CONTENT = os.path.join(ROOT, "..", "content")
 OUT = os.path.join(ROOT, "..", "public")
-OLD = "https://hossainlabs.blogspot.com"
 E = html.escape
 
 
@@ -18,32 +20,22 @@ def fmt_date(d):
 
 
 # ---------- load posts ----------
-data = json.load(open(SRC, encoding="utf-8"))
-link_map = {}
-for old, slug in SLUGS.items():
-    link_map[OLD + old] = f"/blog/{slug}/"
-link_map[OLD + "/p/portfolio.html"] = "/#work"
-link_map[OLD + "/"] = "/"
+def read_post(meta):
+    body = open(os.path.join(CONTENT, "posts", meta["slug"] + ".html"), encoding="utf-8").read()
+    toc = [(m.group(1), re.sub(r"<[^>]+>", "", m.group(2)).strip())
+           for m in re.finditer(r'<h2[^>]*\bid="([^"]+)"[^>]*>(.*?)</h2>', body, re.S)]
+    toc = [(i, html.unescape(" ".join(t.split()))) for i, t in toc if t]
+    words = len(re.sub(r"<[^>]+>", " ", body).split())
+    return dict(title=meta["title"], slug=meta["slug"], url=f"/blog/{meta['slug']}/", body=body, toc=toc,
+                desc=meta["description"], minutes=max(1, round(words / 220)),
+                pub=datetime.fromisoformat(meta["published"]), upd=datetime.fromisoformat(meta.get("updated") or meta["published"]),
+                labels=sorted(meta["topics"], key=list(TOPICS).index))
 
-posts = []
-for p in data["posts"]:
-    url = next(l["href"] for l in p["link"] if l["rel"] == "alternate")
-    old = url.replace(OLD, "")
-    if old not in SLUGS:
-        raise SystemExit(f"No slug for {old}")
-    body, toc, desc, words = clean_post(p["content"]["$t"], link_map)
-    pub = datetime.fromisoformat(p["published"]["$t"])
-    upd = datetime.fromisoformat(p["updated"]["$t"])
-    if len(desc) > 158:
-        desc = desc[:155].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
-    labels = [c["term"] for c in p.get("category", [])]
-    order = [k for k in TOPICS]
-    labels.sort(key=order.index)
-    posts.append(dict(title=p["title"]["$t"].strip(), old=old, slug=SLUGS[old], url=f"/blog/{SLUGS[old]}/",
-                      body=body, toc=toc, desc=desc, minutes=max(1, round(words / 220)), pub=pub, upd=upd, labels=labels))
+
+posts = [read_post(m) for m in json.load(open(os.path.join(CONTENT, "posts.json"), encoding="utf-8"))]
 posts.sort(key=lambda x: x["pub"], reverse=True)
-by_old = {p["old"]: p for p in posts}
-assert len(set(p["slug"] for p in posts)) == len(posts)
+by_slug = {p["slug"]: p for p in posts}
+assert len(by_slug) == len(posts), "duplicate slug"
 
 
 # ---------- shared layout ----------
@@ -55,6 +47,7 @@ NAV = [("/#work", "Work"), ("/#expertise", "Expertise"), ("/#services", "Service
 
 
 def page(title, desc, path, body, *, og_type="website", extra_head="", current=""):
+    GSC = f'<meta name="google-site-verification" content="{GOOGLE_SITE_VERIFICATION}">' if GOOGLE_SITE_VERIFICATION else ""
     canonical = SITE_URL + path
     nav = "".join(f'<a href="{h}"{" aria-current=page" if current == t else ""}>{t}</a>' for h, t in NAV)
     return f"""<!DOCTYPE html>
@@ -73,6 +66,7 @@ def page(title, desc, path, body, *, og_type="website", extra_head="", current="
 <meta property="og:image" content="{SITE_URL}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1c2f">
+{GSC}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -161,7 +155,7 @@ def build_home():
         dl = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in items)
         pr = f'<p class="proof">{CHECK}<span>{E(proof)}</span></p>' if proof else ""
         exp += f'<section class="area-block"><p class="prod">{E(prod)}</p><h3>{E(area)}</h3><dl>{dl}</dl>{pr}</section>'
-    feat = "".join(card(by_old[o], k, t) for o, k, t in FEATURED)
+    feat = "".join(card(by_slug[s], k, t) for s, k, t in FEATURED)
     quotes = "".join(f"<blockquote><p style='margin:0'>“{E(q)}”</p><cite>Upwork client, Microsoft 365 admin support</cite></blockquote>" for q in REVIEWS)
     svcs = ""
     for name, intro, items, links in SERVICES:
@@ -399,8 +393,8 @@ def build_posts():
 # ---------- extras ----------
 def build_extras():
     write("404.html", page(f"Page not found | {SITE_NAME}", "This page does not exist.", "/404.html", """
-<section class="band notfound"><div class="wrap"><h1>This page has moved or does not exist</h1>
-<p class="lede" style="margin:0 auto 26px">Articles now live at short addresses under /blog/. Search the blog to find what you were looking for.</p>
+<section class="band notfound"><div class="wrap"><h1>This page does not exist</h1>
+<p class="lede" style="margin:0 auto 26px">Search the blog or browse by topic to find what you were looking for.</p>
 <a class="btn solid" href="/blog/">Go to the blog</a></div></section>"""))
     urls = ["/", "/blog/"] + [f"/topics/{s}/" for k, (s, _, _) in TOPICS.items() if topic_counts()[k]] + [p["url"] for p in posts]
     lastmod = {p["url"]: p["upd"].date().isoformat() for p in posts}
@@ -414,31 +408,6 @@ def build_extras():
 <rss version="2.0"><channel><title>{SITE_NAME}</title><link>{SITE_URL}/</link><description>{E(TAGLINE)}</description><language>en</language>
 {items}</channel></rss>
 """)
-    # Cloudflare Pages redirects (old Blogger-style paths, in case they are requested on the new host)
-    red = "/p/portfolio.html /#work 301\n" + "".join(f"{p['old']} {p['url']} 301\n" for p in posts)
-    red += "/search/label/* /blog/ 301\n"
-    write("_redirects", red)
-    # Redirect map for the old Blogger site
-    mp = {p["old"]: p["url"] for p in posts}
-    mp["/p/portfolio.html"] = "/#work"
-    labels = {"/search/label/" + k.replace(" ", "%20").replace("&", "%26"): f"/topics/{v[0]}/" for k, v in TOPICS.items()}
-    mp.update(labels)
-    snippet = f"""<!-- Only after the new site is live: paste this right after <head> in Blogger, Theme > Customize (arrow) > Edit HTML, then Save. -->
-<script>
-//<![CDATA[
-(function () {{
-  var NEW = '{SITE_URL}';
-  var map = {json.dumps(mp, indent=2)};
-  var path = location.pathname;
-  var target = map[path] || map[decodeURIComponent(path)];
-  if (!target) {{ target = path.indexOf('/search') === 0 ? '/blog/' : '/'; }}
-  location.replace(NEW + target + location.hash);
-}})();
-//]]>
-</script>
-"""
-    write("../data/blogger-redirect-snippet.html", snippet)
-    json.dump({p["old"]: SITE_URL + p["url"] for p in posts}, open(os.path.join(OUT, "..", "data", "url-map.json"), "w"), indent=2)
 
 
 def write(rel, text):
@@ -453,5 +422,8 @@ if __name__ == "__main__":
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
+    # Files served from the site root as-is (for example the Google Search Console verification file)
+    for f in os.listdir(os.path.join(ROOT, "static")):
+        shutil.copy(os.path.join(ROOT, "static", f), os.path.join(OUT, f))
     build_home(); build_blog(); build_posts(); build_extras()
     print(f"Built {len(posts)} posts into {os.path.abspath(OUT)}")

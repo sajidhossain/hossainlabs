@@ -1,0 +1,60 @@
+<div><p>Start with the mailbox, the approximate deletion time, and a detail that identifies the message. Use those details to narrow the search before restoring anything.</p><h3 id="before-you-begin">Before You Begin:</h3><p>Ensure the following prerequisites are met before proceeding with the recovery process:</p><ul>
+<li>
+<p><strong>Mailbox Import Export Role:</strong> You must be assigned the <code>Mailbox Import Export</code> Role-Based Access Control (RBAC) role to perform these actions.</p>
+</li>
+<li>
+<p><strong>Retention Policy for Deleted Items:</strong> By default, Exchange Online retains permanently deleted items for <strong>14 days</strong>. This duration can be adjusted up to a maximum of <strong>30 days</strong> using PowerShell.</p>
+<ul>
+<li>
+<p><strong>To check the current retention period for a specific mailbox:</strong></p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Get-Mailbox</span> &lt;User Mailbox&gt; | <span class="t-cmd">Format-List</span> RetainDeletedItemsFor</code></pre></div>
+<p>Replace <code>&lt;User Mailbox&gt;</code> with the user's email address or alias.</p>
+</li>
+<li>
+<p><strong>To set a specific retention period for a user's mailbox (e.g., 30 days):</strong></p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Set-Mailbox</span> <span class="t-param">-Identity</span> &lt;User Mailbox&gt; <span class="t-param">-RetainDeletedItemsFor</span> <span class="t-num">30</span></code></pre></div>
+<p>Replace <code>&lt;User Mailbox&gt;</code> with the user's email address or alias.</p>
+</li>
+<li>
+<p><strong>To apply a 30-day retention setting to all user mailboxes in the organization:</strong></p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Get-Mailbox</span> <span class="t-param">-ResultSize</span> unlimited <span class="t-param">-Filter</span> <span class="t-str">"RecipientTypeDetails -eq 'UserMailbox'"</span> | <span class="t-cmd">Set-Mailbox</span> <span class="t-param">-RetainDeletedItemsFor</span> <span class="t-num">30</span></code></pre></div>
+<p><strong>Important Note:</strong> <code>-RetainDeletedItemsFor</code> commands only apply to existing mailboxes and won't automatically affect new mailboxes created in the future. To manage this setting for new mailboxes, configure a mailbox plan with a retention policy that suits your requirements.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Enable Single Item Recovery:</strong> Single item recovery must be enabled for a mailbox <em>before</em> the item you intend to recover is deleted. By default, this feature is enabled for new mailboxes.</p>
+<ul>
+<li>
+<p><strong>To verify if single-item recovery is enabled for a mailbox:</strong></p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Get-Mailbox</span> &lt;User Mailbox&gt; | <span class="t-cmd">Format-List</span> SingleItemRecoveryEnabled</code></pre></div>
+<p>Replace <code>&lt;User Mailbox&gt;</code> with the user's email address or alias.</p>
+</li>
+<li>
+<p><strong>To enable single-item recovery for a specific user's mailbox:</strong></p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Set-Mailbox</span> <span class="t-param">-Identity</span> &lt;User Mailbox&gt; <span class="t-param">-SingleItemRecoveryEnabled</span> <span class="t-var">$true</span></code></pre></div>
+<p>Replace <code>&lt;User Mailbox&gt;</code> with the user's email address or alias.</p>
+</li>
+<li>
+<p><strong>To disable single-item recovery for a user's mailbox:</strong></p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Set-Mailbox</span> <span class="t-param">-Identity</span> &lt;User Mailbox&gt; <span class="t-param">-SingleItemRecoveryEnabled</span> <span class="t-var">$false</span></code></pre></div>
+<p>Disabling single-item recovery might be necessary before permanently deleting content from a mailbox.</p>
+</li>
+<li>
+<p><strong>To enable single-item recovery for all user mailboxes in the organization:</strong></p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Get-Mailbox</span> <span class="t-param">-ResultSize</span> unlimited <span class="t-param">-Filter</span> <span class="t-str">"RecipientTypeDetails -eq 'UserMailbox'"</span> | <span class="t-cmd">Set-Mailbox</span> <span class="t-param">-SingleItemRecoveryEnabled</span> <span class="t-var">$true</span></code></pre></div>
+</li>
+</ul>
+</li>
+</ul><h3 id="managing-deleted-items">Managing Deleted Items:</h3><p>Follow these steps to search for and recover deleted email messages:</p><h4><strong>Step 1: Connect to Exchange Online PowerShell</strong></h4><p>Refer to the official Microsoft documentation for detailed instructions on how to establish a connection to Exchange Online PowerShell. Typically, this involves installing the <code>ExchangeOnlineManagement</code> module and using the <code>Connect-ExchangeOnline</code> cmdlet with your administrator credentials.</p><h4><strong>Step 2: Search for Recoverable Items</strong></h4><p>The <code>Get-RecoverableItems</code> cmdlet allows you to search for deleted items within a user's Recoverable Items folder. This folder contains items that have been soft-deleted or hard-deleted but are still within the retention period.</p><ul>
+<li><strong>To retrieve all available recoverable deleted messages with a specific subject within a defined date and time range for a specific mailbox:</strong><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Get-RecoverableItems</span> <span class="t-param">-Identity</span> &lt;User Mailbox&gt; <span class="t-param">-SubjectContains</span> <span class="t-str">"Message subject"</span> <span class="t-param">-FilterItemType</span> IPM.Note <span class="t-param">-FilterStartTime</span> <span class="t-str">"1/1/2023 12:00:00 AM"</span> <span class="t-param">-FilterEndTime</span> <span class="t-str">"2/1/2023 11:59:59 PM"</span></code></pre></div>
+Replace <code>&lt;User Mailbox&gt;</code> with the user's email address or alias. Adjust the <code>-SubjectContains</code>, <code>-FilterStartTime</code>, and <code>-FilterEndTime</code> parameters as needed to narrow down your search. <code>-FilterItemType IPM.Note</code> specifically targets email messages.</li>
+</ul><h4><strong>Step 3: Restore Recovered Items</strong></h4><p>Once you have identified the deleted messages using <code>Get-RecoverableItems</code>, you can restore them directly to the user's mailbox using the <code>Restore-RecoverableItems</code> cmdlet.</p><ul>
+<li><strong>To restore the recoverable items found in the previous step (matching the subject and date/time range) back to the user's mailbox:</strong><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Restore-RecoverableItems</span> <span class="t-param">-Identity</span> &lt;User Mailbox&gt; <span class="t-param">-FilterItemType</span> IPM.Note <span class="t-param">-SubjectContains</span> <span class="t-str">"Message subject"</span> <span class="t-param">-FilterStartTime</span> <span class="t-str">"1/1/2023 12:00:00 AM"</span> <span class="t-param">-FilterEndTime</span> <span class="t-str">"2/1/2023 11:59:59 PM"</span></code></pre></div>
+Ensure the <code>-Identity</code>, <code>-FilterItemType</code>, <code>-SubjectContains</code>, <code>-FilterStartTime</code>, and <code>-FilterEndTime</code> parameters match the criteria used in the <code>Get-RecoverableItems</code> command to restore the correct items.</li>
+</ul><h3 id="additional-considerations">Additional Considerations:</h3><ul>
+<li>
+<p><strong>Mailboxes on Hold:</strong> If a mailbox is subject to an In-Place Hold or Litigation Hold, messages within the Recoverable Items folder are preserved until the hold duration expires or is removed. An unlimited hold will retain items indefinitely until the hold is modified.</p>
+</li>
+<li>
+<p><strong>Filtering Options:</strong> Beyond subject and date range, <code>Get-RecoverableItems</code> supports other filtering parameters, such as filtering by sender or recipient, to refine your search.</p></li>
+<li>
+<p><strong>Performance:</strong> When dealing with a large number of deleted items, the <code>Get-RecoverableItems</code> command might take some time to execute.</p>
+</li>
+<li>
+<p><strong>Audit Logging:</strong> Reviewing Exchange audit logs can provide valuable insights into when and by whom items were deleted, aiding in the recovery process.</p>
+</li>
+</ul><p>By following these steps, Exchange Online administrators can effectively leverage PowerShell to search for and recover deleted email messages for their users, ensuring data retention policies are adhered to and minimizing potential data loss.</p><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/Exchange/recipients-in-exchange-online/manage-user-mailboxes/recover-deleted-messages" rel="noopener" target="_blank">Recover deleted messages in a user's mailbox in Exchange Online</a></li></ul></section></div>

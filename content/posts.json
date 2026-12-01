@@ -1,0 +1,346 @@
+[
+  {
+    "slug": "hybrid-exchange-primary-address-stuck-on-onmicrosoft",
+    "title": "Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange",
+    "description": "Stuck with alias@domain.onmicrosoft.com as a synced user's primary address? Here's how to fix it.",
+    "published": "2026-12-01T03:04:59.625+06:00",
+    "updated": "2026-12-01T03:16:04.322+06:00",
+    "topics": [
+      "Entra ID & Intune",
+      "Exchange Online",
+      "PowerShell"
+    ]
+  },
+  {
+    "slug": "md-102-study-guide-intune-entra-id",
+    "title": "MD-102 Study Guide: 25 Scenario-Based Questions on Microsoft Intune and Entra ID",
+    "description": "Managing endpoints is more than enrolling devices and deploying applications. It also means understanding device identity, access control, security…",
+    "published": "2026-11-28T23:18:52.045+06:00",
+    "updated": "2026-12-01T03:16:24.759+06:00",
+    "topics": [
+      "Entra ID & Intune"
+    ]
+  },
+  {
+    "slug": "microsoft-purview-data-protection-guide",
+    "title": "What Is Data Protection? A Practical Guide to Microsoft Purview in the Age of AI",
+    "description": "Alice hears two colleagues mention Project Obsidian. Curious, she asks Microsoft 365 Copilot what the project is about. The answer includes a summary and…",
+    "published": "2026-11-21T23:47:31.390+06:00",
+    "updated": "2026-12-01T03:17:00.018+06:00",
+    "topics": [
+      "Copilot & AI",
+      "Microsoft Purview",
+      "Security & Compliance"
+    ]
+  },
+  {
+    "slug": "customer-data-in-ai-prompts",
+    "title": "How Much Customer Data Are You Sharing When You Ask AI to Rewrite an Email?",
+    "description": "A customer questions a charge on their latest invoice. You write a reply in Bangla, then open your personal ChatGPT account to polish the English. You…",
+    "published": "2026-11-20T10:14:35.451+06:00",
+    "updated": "2026-12-01T03:17:05.578+06:00",
+    "topics": [
+      "Copilot & AI",
+      "Microsoft Purview",
+      "Security & Compliance"
+    ]
+  },
+  {
+    "slug": "authentication-methods-legacy-basic-mfa-modern",
+    "title": "A Comprehensive Guide to Authentication Methods: Legacy, Basic, MFA, and Modern Authentication",
+    "description": "When an email client asks for a password, that prompt alone tells you little about how it signs in. Identify the protocol and authentication method…",
+    "published": "2026-11-20T09:07:31.178+06:00",
+    "updated": "2026-12-01T03:17:11.507+06:00",
+    "topics": [
+      "Security & Compliance",
+      "Entra ID & Intune"
+    ]
+  },
+  {
+    "slug": "accepted-domains-exchange-server-and-online",
+    "title": "Decoding Accepted Domains in Exchange Server & Exchange Online",
+    "description": "When a recipient address belongs to a domain you manage, what should Exchange do if it can’t find the recipient? The answer determines whether the domain…",
+    "published": "2026-11-20T09:07:21.105+06:00",
+    "updated": "2026-12-01T03:17:17.427+06:00",
+    "topics": [
+      "Exchange Online"
+    ]
+  },
+  {
+    "slug": "outlook-mapiinitialize-failed-0x80004005",
+    "title": "Fixing “MAPIInitialize failed 0x80004005” with Outlook (Click‑to‑Run) on Windows 11 — What worked for us",
+    "description": "In this case, an application calling Outlook’s MAPI interface returned 0x80004005. Windows also reported that there was no default mail client. Here’s how…",
+    "published": "2026-11-20T09:07:13.879+06:00",
+    "updated": "2026-12-01T03:17:23.230+06:00",
+    "topics": [
+      "Exchange Online",
+      "Outlook"
+    ]
+  },
+  {
+    "slug": "missing-meeting-updates-calendar-processing",
+    "title": "When Meeting Updates Quietly Disappear: A Deep Dive into Exchange Online Calendar Processing",
+    "description": "An attendee reported that updates to a recurring meeting went straight to Deleted Items. The first question was whether the calendar itself had changed…",
+    "published": "2026-11-20T09:07:05.415+06:00",
+    "updated": "2026-12-01T03:17:48.719+06:00",
+    "topics": [
+      "Exchange Online",
+      "Outlook"
+    ]
+  },
+  {
+    "slug": "spf-forwarding-and-srs",
+    "title": "SPF, Forwarding & SRS: The Invisible Mechanics Behind Email Delivery",
+    "description": "A forwarded message can keep the same visible From address and still fail SPF. Follow the envelope sender through the forwarding hop to see which domain…",
+    "published": "2026-11-20T09:06:48.088+06:00",
+    "updated": "2026-12-01T03:17:54.627+06:00",
+    "topics": [
+      "Security & Compliance",
+      "Exchange Online"
+    ]
+  },
+  {
+    "slug": "bulk-hard-match-entra-id-users-after-ad-rebuild",
+    "title": "Bulk Hard-Matching Entra ID Users After an On-Premises AD Rebuild",
+    "description": "After an on-premises directory rebuild, around 6,000 users were in scope for synchronization. Some users had two identities: the original account with…",
+    "published": "2026-11-20T09:05:57.987+06:00",
+    "updated": "2026-12-01T03:18:00.477+06:00",
+    "topics": [
+      "Entra ID & Intune",
+      "PowerShell",
+      "Microsoft Graph"
+    ]
+  },
+  {
+    "slug": "primary-and-archive-mailbox-statistics",
+    "title": "Unveiling Primary Mailbox Statistics",
+    "description": "A mailbox storage report should tell you which mailboxes are largest and how many items they contain. Check primary and archive usage separately before…",
+    "published": "2025-06-03T10:32:00.001+06:00",
+    "updated": "2026-12-01T03:18:06.514+06:00",
+    "topics": [
+      "Exchange Online",
+      "PowerShell"
+    ]
+  },
+  {
+    "slug": "manage-distribution-list-members-in-owa",
+    "title": "Manage DL Members in OWA Without Allowing DL Creation – A Practical Solution",
+    "description": "A group owner needs to update membership in Outlook on the web. Granting the ability to create other groups would give the owner more access than the task…",
+    "published": "2025-06-03T10:13:00.002+06:00",
+    "updated": "2026-12-01T03:18:12.557+06:00",
+    "topics": [
+      "Exchange Online",
+      "Outlook",
+      "PowerShell"
+    ]
+  },
+  {
+    "slug": "powershell-basics-microsoft-365-conditions-and-loops",
+    "title": "PowerShell Basics for Office 365 Administration (Episode 4): Conditional Logic and Looping Structures",
+    "description": "A Microsoft 365 report often starts with a condition: which accounts should appear? This episode uses conditions to select records and loops to process them.",
+    "published": "2025-05-17T10:55:00.003+06:00",
+    "updated": "2026-12-01T03:18:18.582+06:00",
+    "topics": [
+      "PowerShell",
+      "Microsoft Graph"
+    ]
+  },
+  {
+    "slug": "powershell-basics-microsoft-365-objects-variables-pipelines",
+    "title": "PowerShell Basics for Office 365 Administration (Episode 3)",
+    "description": "A PowerShell command returns objects. Once you know which property contains the value you need, you can select it for a report without parsing the text on…",
+    "published": "2025-05-04T10:42:00.002+06:00",
+    "updated": "2026-12-01T03:18:43.130+06:00",
+    "topics": [
+      "PowerShell"
+    ]
+  },
+  {
+    "slug": "powershell-basics-microsoft-365-connect-graph-exchange",
+    "title": "PowerShell Basics for Office 365 Administration (Episode 2)",
+    "description": "Choose the module for the task before opening a session. This walkthrough covers the connection you need for directory queries and the separate connection…",
+    "published": "2025-05-04T10:05:00.001+06:00",
+    "updated": "2026-12-01T03:18:48.518+06:00",
+    "topics": [
+      "Exchange Online",
+      "PowerShell",
+      "Microsoft Graph"
+    ]
+  },
+  {
+    "slug": "powershell-basics-microsoft-365-getting-started",
+    "title": "PowerShell Basics for Office 365 Administration (Episode 1)",
+    "description": "Start by running one command, reading its help, and inspecting the result. Those three habits make the longer Microsoft 365 examples easier to follow.",
+    "published": "2025-05-04T09:52:00.001+06:00",
+    "updated": "2026-12-01T03:18:54.884+06:00",
+    "topics": [
+      "PowerShell"
+    ]
+  },
+  {
+    "slug": "exchange-hybrid-migration-403-forbidden",
+    "title": "Troubleshooting the \"403 Forbidden\" Error During Exchange Hybrid Mailbox Migrations",
+    "description": "A mailbox move fails with HTTP 403. Capture the migration endpoint and the exact error first. That gives you a starting point for checking where the…",
+    "published": "2025-04-29T18:35:00.004+06:00",
+    "updated": "2026-12-01T03:19:00.373+06:00",
+    "topics": [
+      "Exchange Online"
+    ]
+  },
+  {
+    "slug": "exchange-online-management-3-7-1-authentication-error",
+    "title": "Exchange Online Management v3.7.1 Authentication Error",
+    "description": "The sign-in error reads “A window handle must be configured.” Record the module version and how PowerShell was started before changing the sign-in method.",
+    "published": "2025-04-29T15:00:00.001+06:00",
+    "updated": "2026-12-01T03:19:06.220+06:00",
+    "topics": [
+      "Exchange Online",
+      "PowerShell"
+    ]
+  },
+  {
+    "slug": "address-book-policies-segment-global-address-list",
+    "title": "Segmenting the Global Address List in Multi-Domain Office 365 Tenants with Address Book Policies",
+    "description": "Two business units share a Microsoft 365 tenant, but each wants a different address list in Outlook. Start by defining which recipients each group of…",
+    "published": "2025-04-29T14:55:00.003+06:00",
+    "updated": "2026-12-01T03:19:12.396+06:00",
+    "topics": [
+      "Exchange Online",
+      "Outlook",
+      "PowerShell"
+    ]
+  },
+  {
+    "slug": "company-holiday-calendar-exchange-online",
+    "title": "Setting Up a Company Holiday Calendar: A Step-by-Step Guide",
+    "description": "A shared holiday calendar gives staff one place to check office closures. Decide who can update it and who only needs to read it before you assign…",
+    "published": "2025-04-29T14:50:00.000+06:00",
+    "updated": "2026-12-01T03:19:36.374+06:00",
+    "topics": [
+      "Exchange Online",
+      "Outlook",
+      "PowerShell"
+    ]
+  },
+  {
+    "slug": "forwardingsmtpaddress-vs-forwardingaddress",
+    "title": "Understanding Email Forwarding in Exchange & Microsoft 365: ForwardingSmtpAddress vs. ForwardingAddress",
+    "description": "A mailbox appears to have forwarding configured, but which address is Exchange using? Inspect both forwarding properties before changing either one.",
+    "published": "2025-04-29T14:36:00.002+06:00",
+    "updated": "2026-12-01T03:19:42.087+06:00",
+    "topics": [
+      "Exchange Online",
+      "Outlook"
+    ]
+  },
+  {
+    "slug": "add-shared-mailbox-as-additional-account-outlook",
+    "title": "Unlock Enhanced Shared Mailbox Functionality by Adding it as an Additional Account in Outlook",
+    "description": "A shared mailbox can already be visible in Outlook through automapping. Before adding it a second way, identify the feature the user needs and how the…",
+    "published": "2025-04-29T14:22:00.002+06:00",
+    "updated": "2026-12-01T03:19:48.043+06:00",
+    "topics": [
+      "Exchange Online",
+      "Outlook"
+    ]
+  },
+  {
+    "slug": "microsoft-365-apps-update-channels",
+    "title": "Microsoft 365 Office Update Channels: A Complete Guide",
+    "description": "Before changing a device’s Microsoft 365 Apps update channel, record its current channel and check what manages updates. You’ll need both details when you…",
+    "published": "2025-04-29T14:12:00.002+06:00",
+    "updated": "2026-12-01T03:19:53.944+06:00",
+    "topics": [
+      "Entra ID & Intune"
+    ]
+  },
+  {
+    "slug": "restrict-personal-bookings-page-powershell",
+    "title": "How to Restrict Personal Booking Page Creation for Specific Users in Exchange using PowerShell",
+    "description": "Only a specific group of staff should be able to create personal booking pages. Define that group first, then check the result with one included user and…",
+    "published": "2025-04-29T10:29:00.000+06:00",
+    "updated": "2026-12-01T03:19:59.813+06:00",
+    "topics": [
+      "Exchange Online",
+      "Outlook",
+      "PowerShell"
+    ]
+  },
+  {
+    "slug": "restore-outlook-navigation-pane-mfcmapi",
+    "title": "Restoring Outlook's Navigation Pane and Calendar Functionality: A Deep Dive with MFCMAPI",
+    "description": "When a calendar disappears from Outlook’s navigation pane, first check whether the calendar itself is still accessible. A missing shortcut and a missing…",
+    "published": "2025-04-29T10:18:00.000+06:00",
+    "updated": "2026-12-01T03:20:05.807+06:00",
+    "topics": [
+      "Exchange Online",
+      "Outlook"
+    ]
+  },
+  {
+    "slug": "first-contact-safety-tips-microsoft-365",
+    "title": "Enhance Your Organization's Security with First Contact Safety Tips in Microsoft 365",
+    "description": "A first-contact tip helps the recipient notice an unfamiliar sender. This walkthrough covers where the tip is configured and what to look for in a test…",
+    "published": "2025-04-29T10:08:00.000+06:00",
+    "updated": "2026-12-01T03:20:29.593+06:00",
+    "topics": [
+      "Security & Compliance",
+      "Exchange Online"
+    ]
+  },
+  {
+    "slug": "fix-email-sending-errors-535-5-7-3-and-5-7-57",
+    "title": "Resolving Microsoft 365 Email Sending Errors: 535 5.7.3 and 5.7.57",
+    "description": "Save the full SMTP response before changing credentials. Check which mailbox the application uses, which sign-in method it supports, and whether client…",
+    "published": "2025-04-29T10:05:00.001+06:00",
+    "updated": "2026-12-01T03:20:35.468+06:00",
+    "topics": [
+      "Security & Compliance",
+      "Exchange Online"
+    ]
+  },
+  {
+    "slug": "clean-up-recoverable-items-folder",
+    "title": "Clean up the Recoverable Items Folder in Exchange Online",
+    "description": "Before acting on a full Recoverable Items folder, identify what is consuming space and which retention settings apply. The reason the items are still…",
+    "published": "2025-04-29T09:54:00.000+06:00",
+    "updated": "2026-12-01T03:20:41.565+06:00",
+    "topics": [
+      "Microsoft Purview",
+      "Exchange Online"
+    ]
+  },
+  {
+    "slug": "restrict-room-booking-set-calendarprocessing",
+    "title": "Secure and Efficient Room Scheduling: Restricting Access with Set-CalendarProcessing",
+    "description": "A meeting room should accept requests from one group and handle everyone else differently. Read the current booking policy first, then test with a member…",
+    "published": "2025-04-29T09:42:00.003+06:00",
+    "updated": "2026-12-01T03:20:47.543+06:00",
+    "topics": [
+      "Exchange Online",
+      "PowerShell"
+    ]
+  },
+  {
+    "slug": "recover-deleted-email-exchange-online-powershell",
+    "title": "Recovering Deleted Email Messages in Exchange Online Using PowerShell",
+    "description": "Start with the mailbox, the approximate deletion time, and a detail that identifies the message. Use those details to narrow the search before restoring…",
+    "published": "2025-04-28T17:55:00.004+06:00",
+    "updated": "2026-12-01T03:20:53.457+06:00",
+    "topics": [
+      "Exchange Online",
+      "PowerShell"
+    ]
+  },
+  {
+    "slug": "upgrade-distribution-lists-to-microsoft-365-groups",
+    "title": "Upgrade Your Distribution Lists to Microsoft 365 Groups",
+    "description": "Start with the group’s current purpose and eligibility. After the upgrade, check membership and mail delivery so the people who rely on the address can…",
+    "published": "2025-04-28T14:26:00.000+06:00",
+    "updated": "2026-12-01T03:20:59.499+06:00",
+    "topics": [
+      "Exchange Online",
+      "PowerShell"
+    ]
+  }
+]

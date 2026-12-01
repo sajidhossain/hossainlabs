@@ -1,0 +1,42 @@
+<div>
+<p style="text-align:center;font-style:italic;color:#555">Stuck with <code>alias@domain.onmicrosoft.com</code> as a synced user's primary address? Here's how to fix it.</p>
+<div style="background-color:#f9f9f9;padding:20px;border-radius:8px;margin-bottom:20px">
+<p>In hybrid Exchange environments, this is a common issue: a user's primary email address is stuck on the <code>onmicrosoft.com</code> domain. It usually happens when the user is synced from on-premises Active Directory and their mail attributes weren't set up correctly in AD. Because the user is synced, AD is the source of authority, so you can't change the address directly in Exchange Online.</p>
+</div>
+<div style="background-color:#fff8e1;border-left:4px solid #f0a500;padding:15px 20px;border-radius:4px;margin-bottom:20px">
+<p><strong>Try this first:</strong> In most cases, you can fix this without breaking sync. Make sure the custom domain (for example, <code>contoso.com</code>) is verified in your Microsoft 365 tenant. Then, in on-premises AD, set the user's <code>mail</code> attribute and add <code>SMTP:john.doe@contoso.com</code> (uppercase <code>SMTP</code> = primary) to <code>proxyAddresses</code>. Run a delta sync. Use the method below only if that doesn't work.</p>
+</div>
+<h2 id="step-by-step-guide">Step-by-Step Guide</h2>
+<ol>
+<li><strong>Isolate the User:</strong> In Active Directory, move the user's account from its synced Organizational Unit (OU) to a non-synced OU. This temporarily breaks the sync.</li>
+<li><strong>Initiate Delta Sync:</strong> Run a delta sync with Microsoft Entra Connect (formerly Azure AD Connect):
+      <div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Start-ADSyncSyncCycle</span> <span class="t-param">-PolicyType</span> Delta</code></pre></div>
+</li>
+<li><strong>Verify Deletion:</strong> Confirm the user appears under <strong>Deleted users</strong> in the Microsoft 365 admin center or the Microsoft Entra admin center. Deleted users are kept for 30 days, so finish the next step well within that window.</li>
+<li><strong>Restore and Re-license:</strong> Restore the user and, <strong>crucially</strong>, reassign the correct mailbox license.</li>
+<li><strong>Cloud-Only Status:</strong> The user is now a cloud-only account, so you can change their addresses in Exchange Online.</li>
+<li>
+<strong>Set the Correct Primary Address (PowerShell):</strong> Add the address on your custom domain as the primary (uppercase <code>SMTP:</code>):
+      <div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Set-Mailbox</span> <span class="t-param">-Identity</span> <span class="t-str">"john.doe@contoso.onmicrosoft.com"</span> <span class="t-param">-EmailAddresses</span> @{add=<span class="t-str">"SMTP:john.doe@contoso.com"</span>}</code></pre></div>
+</li>
+<li>
+<strong>Remove Old Alias (Optional):</strong> Remove the old alias if you no longer need it. Keep at least one <code>onmicrosoft.com</code> address if your environment relies on it for routing (for example, the hybrid <code>mail.onmicrosoft.com</code> address).
+      <div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Set-Mailbox</span> <span class="t-param">-Identity</span> <span class="t-str">"john.doe@contoso.com"</span> <span class="t-param">-EmailAddresses</span> @{remove=<span class="t-str">"smtp:john.doe@contoso.onmicrosoft.com"</span>}</code></pre></div>
+</li>
+<li><strong>Update On-Premises AD to Match:</strong> Before re-syncing, update the user's <code>mail</code> and <code>proxyAddresses</code> attributes in on-premises AD to match the new addresses. Once the user syncs again, AD becomes the source of authority again and <strong>will overwrite</strong> any changes made only in the cloud.</li>
+<li><strong>Re-delete from Microsoft Entra ID:</strong> Delete the cloud user again so the on-premises account can match back to it.</li>
+<li><strong>Return to Synced OU:</strong> Move the user's AD account back to its original synced OU.</li>
+<li><strong>Execute Delta Sync:</strong> Run another delta sync from your Entra Connect server.</li>
+<li><strong>Verify Update:</strong> The user reappears as a synced user with the updated primary address. Confirm with <code>Get-Mailbox john.doe@contoso.com | Select PrimarySmtpAddress, EmailAddresses</code>.</li>
+</ol>
+<h2 id="important-considerations">Important Considerations</h2>
+<ul>
+<li><strong>Test First:</strong> Try this on a test account before using it on a production mailbox.</li>
+<li><strong>Downtime:</strong> The user may lose access to mail, Teams, and other services between the deletion and the restore. Schedule this outside working hours.</li>
+<li><strong>License Check:</strong> Always confirm the mailbox license is active and mail flow works afterwards.</li>
+<li><strong>Data Integrity:</strong> The mailbox is kept as long as the user is restored within the 30-day soft-delete window. Never permanently delete the user during this process.</li>
+</ul>
+<div style="background-color:#f9f9f9;padding:20px;border-radius:8px;margin-top:30px">
+<p style="font-style:italic;text-align:center;color:#555">This approach is particularly useful for company rebranding, mergers, or domain migrations, where controlling user aliases is crucial.</p>
+</div>
+</div>

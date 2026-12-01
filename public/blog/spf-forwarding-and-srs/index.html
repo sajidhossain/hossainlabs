@@ -14,6 +14,7 @@
 <meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1c2f">
+
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -42,7 +43,7 @@
   <div>
     <div class="prose"><div>
 <p>A forwarded message can keep the same visible From address and still fail SPF. Follow the envelope sender through the forwarding hop to see which domain the receiving server checks.</p><figure>
-<img alt="Article content" decoding="async" loading="lazy" src="https://lh3.googleusercontent.com/-6ZdcJMrBdEs/av-5Hu_rIhI/AAAAAAAA3kE/95fq56ZJ1-UJNUhUEAWGKBNZE72uhNq2ACNcBGAsYHQ/image.png"/>
+<img alt="Article content" decoding="async" loading="lazy" src="/assets/img/spf-forwarding-and-srs-1.png"/>
 </figure>
 <p>
       Every email has <strong>two "from" addresses</strong>, most people don't know this:
@@ -90,7 +91,7 @@
 <a href="mailto:SRS0=mX9k=A3=supplier.com=vendor@maxwellgroup.onmicrosoft.com">SRS0=mX9k=A3=supplier.com=vendor@maxwellgroup.onmicrosoft.com</a>
 </p>
 <figure>
-<img alt="Article content" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMnQkBVo5_g4Xi2AO75YtcVHik5Oaup3zYoInJ1IjL5uzO2RWxV4MVbfRVAkTkSdHTbYxFQdq5fhD-DhfN6rfDHZlNs-OOCXEjcdT83GS7HJTPjRSbOp4w8QD2IybXFcGwGXAAsSZ8smTRz2pieOcIahyphenhyphenSqwrCCG2FVEe23VvApVauxXXOo5meYCFXv_RI/s1600/image.png"/>
+<img alt="Article content" decoding="async" loading="lazy" src="/assets/img/spf-forwarding-and-srs-2.png"/>
 </figure>
 <p>
       Now when Gmail checks SPF, it asks: <em>"Is this Microsoft 365 IP authorised to send for </em><a href="http://maxwellgroup.onmicrosoft.com/" rel="noopener" target="_blank"><em>maxwellgroup.onmicrosoft.com</em></a><em>?"</em>, and the answer is <strong>yes</strong>, because Microsoft's SPF record covers all their outbound IPs for <a href="http://onmicrosoft.com/" rel="noopener" target="_blank">onmicrosoft.com</a>.
@@ -137,7 +138,8 @@
 <p>
       This is intentional, the purpose of SRS is purely technical SPF compliance, not changing the apparent sender identity.
     </p>
-<section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/exchange/reference/sender-rewriting-scheme" rel="noopener" target="_blank">Sender Rewriting Scheme (SRS) in Microsoft 365</a></li></ul></section></div></div>
+<section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/exchange/reference/sender-rewriting-scheme" rel="noopener" target="_blank">Sender Rewriting Scheme (SRS) in Microsoft 365</a></li></ul></section></div>
+</div>
     <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
       <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
       <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>

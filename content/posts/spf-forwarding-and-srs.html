@@ -1,0 +1,98 @@
+<div>
+<p>A forwarded message can keep the same visible From address and still fail SPF. Follow the envelope sender through the forwarding hop to see which domain the receiving server checks.</p><figure>
+<img alt="Article content" decoding="async" loading="lazy" src="/assets/img/spf-forwarding-and-srs-1.png"/>
+</figure>
+<p>
+      Every email has <strong>two "from" addresses</strong>, most people don't know this:
+    </p>
+<p>
+<strong>The visible From header</strong>, what you see in your inbox. From: <a href="mailto:alice@contoso.com">alice@contoso.com</a>. This is what the reader sees.
+    </p>
+<p>
+<strong>The envelope MAIL FROM</strong> (also called the Return-Path), this is the invisible technical address used by mail servers for bounce messages and SPF checks. Think of it like the return address printed on the back of a physical envelope, the recipient never looks at it, but the postal system uses it to send undeliverable mail back.
+    </p>
+<p>
+      SPF checks the <strong>envelope MAIL FROM</strong>, not the visible From header.
+    </p>
+<hr/>
+<p>
+<strong>Why forwarding breaks SPF, the real-world scenario</strong>
+</p>
+<p>
+<strong>Scenario:</strong> <a href="mailto:alice@maxwellgroup.com">alice@maxwellgroup.com</a> configures her mailbox in Exchange Online to auto-forward all emails to her personal Gmail <a href="mailto:alice.personal@gmail.com">alice.personal@gmail.com</a>.
+    </p>
+<p>
+<strong>Without SRS, the flow is:</strong>
+</p>
+<ol><li>Someone external, say <a href="mailto:vendor@supplier.com">vendor@supplier.com</a>, sends an email to <a href="mailto:alice@maxwellgroup.com">alice@maxwellgroup.com</a></li><li>Exchange Online receives it and forwards it to <a href="mailto:alice.personal@gmail.com">alice.personal@gmail.com</a></li><li>Here's the problem: Exchange Online keeps the original envelope MAIL FROM as <a href="mailto:vendor@supplier.com">vendor@supplier.com</a> when it forwards the message</li><li>Gmail receives the message and runs an SPF check: <em>"Is this Microsoft 365 IP address authorised to send mail on behalf of </em><a href="http://supplier.com/" rel="noopener" target="_blank"><em>supplier.com</em></a><em>?"</em></li><li>It checks <a href="http://supplier.com/" rel="noopener" target="_blank">supplier.com</a>'s SPF record, which lists <a href="http://supplier.com/" rel="noopener" target="_blank">supplier.com</a>'s own mail servers, not Microsoft's forwarding IPs</li><li><strong>SPF FAIL</strong> — Gmail marks it as spam or rejects it entirely</li></ol>
+<p>
+      The email never did anything wrong. It was a legitimate message from a real vendor. But because it was forwarded, the sending IP no longer matches the envelope domain's SPF record.
+    </p>
+<hr/>
+<p>
+<strong>What SRS does, the fix</strong>
+</p>
+<p>
+      SRS (Sender Rewriting Scheme) is Microsoft's automatic solution to this problem. When Exchange Online forwards an email outbound, it <strong>rewrites the envelope MAIL FROM</strong> before sending.
+    </p>
+<p>
+      The rewritten address looks like this:
+    </p>
+<p>
+<a href="mailto:SRS0=HASH=TT=originaldomain.com=originaluser@tenant.onmicrosoft.com">SRS0=HASH=TT=originaldomain.com=originaluser@tenant.onmicrosoft.com</a>
+</p>
+<p>
+      Breaking that down with a real example — <a href="mailto:vendor@supplier.com">vendor@supplier.com</a> forwarded through maxwellgroup's tenant:
+    </p>
+<p>
+<a href="mailto:SRS0=mX9k=A3=supplier.com=vendor@maxwellgroup.onmicrosoft.com">SRS0=mX9k=A3=supplier.com=vendor@maxwellgroup.onmicrosoft.com</a>
+</p>
+<figure>
+<img alt="Article content" decoding="async" loading="lazy" src="/assets/img/spf-forwarding-and-srs-2.png"/>
+</figure>
+<p>
+      Now when Gmail checks SPF, it asks: <em>"Is this Microsoft 365 IP authorised to send for </em><a href="http://maxwellgroup.onmicrosoft.com/" rel="noopener" target="_blank"><em>maxwellgroup.onmicrosoft.com</em></a><em>?"</em>, and the answer is <strong>yes</strong>, because Microsoft's SPF record covers all their outbound IPs for <a href="http://onmicrosoft.com/" rel="noopener" target="_blank">onmicrosoft.com</a>.
+    </p>
+<p>
+<strong>SPF passes. Email is delivered cleanly.</strong>
+</p>
+<hr/>
+<p>
+<strong>The bounce handling genius</strong>
+</p>
+<p>
+      SRS also solves a second problem: what happens when a forwarded email bounces?
+    </p>
+<p>
+      Without SRS, if the forwarded email to <a href="mailto:alice.personal@gmail.com">alice.personal@gmail.com</a> fails delivery, the bounce (NDR) would go back to <a href="mailto:vendor@supplier.com">vendor@supplier.com</a>, the original sender. That vendor gets a confusing bounce for an email they thought delivered successfully to Maxwell Group. They have no idea why.
+    </p>
+<p>
+      With SRS, the bounce goes to <a href="mailto:SRS0=mX9k=A3=supplier.com=vendor@maxwellgroup.onmicrosoft.com">SRS0=mX9k=A3=supplier.com=vendor@maxwellgroup.onmicrosoft.com</a>. Microsoft's servers receive that NDR, decode the SRS hash, extract the original sender address <a href="mailto:vendor@supplier.com">vendor@supplier.com</a>, and route the bounce back to them correctly. The vendor gets a meaningful NDR explaining the delivery failure to the forwarding destination.
+    </p>
+<hr/>
+<p>
+<strong>When does Exchange Online apply SRS?</strong>
+</p>
+<p>
+      Microsoft 365 applies SRS automatically in these scenarios:
+    </p>
+<p>
+<strong>Auto-forwarding via mailbox rules or forwarding settings</strong>, when a mailbox in Exchange Online forwards to an external address, SRS is applied to outbound forwarded mail.
+    </p>
+<p>Hybrid routing depends on the message path. An on-premises message forwarded externally through Exchange Online can qualify for SRS. Ordinary outbound messages originating on-premises do not all receive this rewrite.</p><p>
+<strong>Transport rules with redirect action</strong>, if a transport rule redirects a message to an external address, SRS applies.
+    </p>
+<p>
+      SRS does <strong>not</strong> apply to regular outbound email that a user directly sends, it is only for <strong>forwarded or redirected</strong> messages where the envelope sender would otherwise mismatch the sending IP.
+    </p>
+<hr/>
+<p>
+<strong>Important distinction — SRS vs From header</strong>
+</p>
+<p>
+      This trips people up in interviews. SRS only rewrites the <strong>invisible envelope MAIL FROM</strong>. The visible <strong>From: header</strong> that bob sees in his inbox still shows <a href="mailto:alice@contoso.com">alice@contoso.com</a>, completely unchanged. Bob has no idea SRS happened. The email looks exactly as if alice sent it directly.
+    </p>
+<p>
+      This is intentional, the purpose of SRS is purely technical SPF compliance, not changing the apparent sender identity.
+    </p>
+<section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/exchange/reference/sender-rewriting-scheme" rel="noopener" target="_blank">Sender Rewriting Scheme (SRS) in Microsoft 365</a></li></ul></section></div>

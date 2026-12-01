@@ -1,0 +1,175 @@
+<div>
+<p>An attendee reported that updates to a recurring meeting went straight to Deleted Items. The first question was whether the calendar itself had changed. That distinction shaped the investigation.</p><p>
+      An attendee reported that <strong>updates to a recurring meeting series were going straight to the Deleted Items folder</strong>, without ever appearing in the Inbox.
+    </p>
+<hr/>
+<h2 id="issue-description">
+       Issue Description
+    </h2>
+<p>
+      The scenario was consistent and reproducible:
+    </p>
+<ul><li>The organizer sent updates to an existing <strong>recurring meeting</strong></li><li>The attendee’s <strong>calendar reflected the updates correctly</strong></li><li>But the <strong>update emails never appeared in the Inbox</strong></li><li>They also didn’t clearly show up in Deleted Items in a way that explained <em>why</em> they were removed</li></ul>
+<p>
+      From a user perspective, this looked like Outlook or Exchange was silently deleting meeting updates, which understandably caused concern.
+    </p>
+<hr/>
+<h2 id="investigation-root-cause-analysis">
+       Investigation &amp; Root Cause Analysis
+    </h2>
+<h2 id="step-1-calendar-diagnostic-logs-your-best-friend">
+      Step 1: Calendar Diagnostic Logs (Your Best Friend)
+    </h2>
+<p>
+      For any calendaring-related issue, my first stop is <a href="https://learn.microsoft.com/en-us/troubleshoot/exchange/calendars/cdl/get-calendar-diagnostic-logs" rel="noopener" target="_blank"><strong>Calendar Diagnostic Logs</strong></a>.
+    </p>
+<p>
+      Using <strong>Exchange Online PowerShell</strong>, tenant admins can pull detailed calendar events using:
+    </p>
+<blockquote>
+      Get-CalendarDiagnosticObjects
+    </blockquote>
+<p>
+      This cmdlet is <strong>not limited to Microsoft Support</strong>, every Exchange Online admin has access to it.
+    </p>
+<p>
+      If you know:
+    </p>
+<ul><li>the <strong>exact meeting subject</strong>, or</li><li>the <strong>Clean Global Object ID (GOID)</strong> (even better),</li></ul>
+<p>
+      you can pull highly granular logs for a specific meeting instance or series.
+    </p>
+<p>
+      These logs aggregate calendar-related activity from multiple folders, including:
+    </p>
+<ul><li>Inbox</li><li>Sent Items</li><li>Deleted Items</li><li>Recoverable Items\Deletions</li><li>Recoverable Items\Calendar Logging</li><li>Recoverable Items\Purges</li><li>Recoverable Items\Discovery Holds (if applicable)</li></ul>
+<p>
+      In this case, the logs confirmed:  The update was sent by the organizer\  The update was delivered to the attendee
+    </p>
+<p>
+      But they <strong>did not explain why the update message vanished from the Inbox</strong>.
+    </p>
+<p>
+      Due to <strong>Copy-on-Write</strong> behavior, only the calendar item change itself was logged in the <em>Calendar Logging</em> folder, not a traditional delete action.
+    </p>
+<hr/>
+<h2 id="step-2-ruling-out-the-usual-suspects">
+      Step 2: Ruling Out the Usual Suspects
+    </h2>
+<p>
+      Next, I checked the common culprits:
+    </p>
+<ul><li><strong>Auto Accept / Decline settings</strong> in Outlook</li><li><strong>Calendar Processing</strong> configuration on the mailbox</li></ul>
+<p>
+      Both were ruled out.
+    </p>
+<p>
+      At this point, we needed stronger evidence.
+    </p>
+<hr/>
+<h2 id="step-3-message-trace-the-smoking-gun">
+      Step 3: Message Trace — The Smoking Gun
+    </h2>
+<p>
+      I requested a <strong>recent meeting update (within 7 days)</strong> and examined the <strong>Extended Message Trace</strong>.
+    </p>
+<p>
+      That’s where things clicked.
+    </p>
+<p>
+      In the <strong>Deliver</strong> event data, I saw the following:
+    </p>
+<blockquote>
+<strong>DefaultFolderType: DeletedItems – Meeting Message Processing Agent</strong>
+</blockquote>
+<p>
+      Now <em>that</em> was interesting.
+    </p>
+<hr/>
+<h2 id="the-real-culprit-meeting-message-processing-agent">
+       The Real Culprit: Meeting Message Processing Agent
+    </h2>
+<p>
+      After consulting senior, everything made sense.
+    </p>
+<p>
+      The <strong>Meeting Message Processing Agent</strong> is responsible for <strong>automatically processing meeting updates</strong> on behalf of attendees.
+    </p>
+<p>
+      Its behavior is controlled by the organization-wide setting:
+    </p>
+<blockquote>
+<strong>VisibleMeetingUpdateProperties</strong>
+</blockquote>
+<p>
+       Microsoft Learn reference: <a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-organizationconfig?view=exchange-ps#-visiblemeetingupdateproperties" rel="noopener" target="_blank">https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-organizationconfig?view=exchange-ps#-visiblemeetingupdateproperties</a>
+</p>
+<p>
+      By design:
+    </p>
+<ul><li>Auto-processed updates are <strong>applied directly to the calendar item</strong></li><li>The update message is then <strong>moved to Deleted Items</strong></li><li>The attendee <strong>never sees the update in the Inbox</strong></li><li>But their calendar <em>is fully up to date</em></li></ul>
+<hr/>
+<h2 id="why-this-happened-default-behavior-explained">
+       Why This Happened (Default Behavior Explained)
+    </h2>
+<p>
+      The <strong>default value</strong> for VisibleMeetingUpdateProperties is:
+    </p>
+<p>
+      Location,AllProperties:15
+    </p>
+<p>
+      This translates to:
+    </p>
+<ul><li> <strong>Location changes</strong> → always visible in Inbox</li><li> <strong>Any meeting changes within 15 minutes of start time</strong> → visible</li><li> <strong>Other changes outside that window</strong> → auto-processed and hidden</li></ul>
+<p>
+      In this case:
+    </p>
+<ul><li>Only the <strong>meeting body</strong> was updated</li><li>The update was <strong>not within 15 minutes</strong> of the next occurrence</li></ul>
+<p>
+      So, Exchange Online did exactly what it was configured to do:  Updated the calendar\  Removed the update message from the Inbox automatically
+    </p>
+<p>
+      No bug. No corruption. No user deletion.
+    </p>
+<p>
+      Just <strong>default service behavior</strong>.
+    </p>
+<hr/>
+<h2 id="resolution-configuration-options">
+       Resolution &amp; Configuration Options
+    </h2>
+<h2 id="option-1-leave-it-as-is-recommended-for-most-orgs">
+       Option 1: Leave It As-Is (Recommended for Most Orgs)
+    </h2>
+<p>
+      From a functionality standpoint:
+    </p>
+<ul><li>Nothing is broken</li><li>Attendees still receive the updated meeting details</li><li>Inbox noise is reduced (by design)</li></ul>
+<p>
+      Many organizations benefit from this default behavior.
+    </p>
+<hr/>
+<h2 id="option-2-make-all-updates-visible-if-you-really-want-them-ba">
+       Option 2: Make All Updates Visible (If You REALLY Want Them Back)
+    </h2>
+<p>
+      If your organization requires <strong>every meeting update</strong> to land in the Inbox, you can change the behavior globally:
+    </p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Set-OrganizationConfig</span> <span class="t-param">-VisibleMeetingUpdateProperties</span> AllProperties</code></pre></div>
+<p>
+      This ensures:
+    </p>
+<ul><li>Any meeting change (body, subject, reminder, etc.)</li><li>Always results in a visible meeting update email</li></ul>
+<p>
+       Official Microsoft Learn documentation: <a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-organizationconfig?view=exchange-ps#-visiblemeetingupdateproperties" rel="noopener" target="_blank">Set-OrganizationConfig (ExchangePowerShell)</a>
+</p>
+<blockquote>
+<strong>Note:</strong> This parameter is available <strong>only in Exchange Online</strong>.
+    </blockquote>
+<hr/>
+<h2 id="key-takeaways">
+       Key Takeaways
+    </h2>
+<ul><li>“Missing” meeting updates are often <strong>intentional</strong>, not accidental</li><li>Calendar Diagnostic Logs + Message Trace provide the full story</li><li>The <strong>Meeting Message Processing Agent</strong> silently does a lot of work</li><li>Understanding VisibleMeetingUpdateProperties can save hours of confusion</li></ul>
+<section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-organizationconfig" rel="noopener" target="_blank">Set-OrganizationConfig (ExchangePowerShell)</a></li><li><a href="https://learn.microsoft.com/en-us/troubleshoot/exchange/calendars/cdl/get-calendar-diagnostic-logs" rel="noopener" target="_blank">Calendar Diagnostic Logs</a></li></ul></section></div>

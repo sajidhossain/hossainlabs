@@ -1,10 +1,13 @@
-"""Site content for Hossain Labs (taken from hossainlabs.blogspot.com, lightly edited)."""
+"""Home page content and site settings for Hossain Labs."""
 
 import os
 SITE_URL = os.environ.get("SITE_URL", "https://hossainlabs.pages.dev")
 SITE_NAME = "Hossain Labs"
 PERSON = "Md Sajid Hossain"
 TITLE = "Modern Workplace & Data Security Engineer"
+
+# Google Search Console HTML-tag verification code (content of the meta tag)
+GOOGLE_SITE_VERIFICATION = ""
 TAGLINE = ("Practical guides and real-world fixes for Microsoft Purview, Copilot readiness, Entra ID, "
            "Exchange Online and Hybrid, Intune, and PowerShell automation.")
 
@@ -13,41 +16,6 @@ CONTACT = {
     "whatsapp": "https://wa.me/8801705353581",
     "linkedin": "https://www.linkedin.com/in/sajid-hossain/",
     "upwork": "https://www.upwork.com/freelancers/~01c3644f461703dbb0",
-}
-
-# old Blogger path -> (new slug, short card title used on the home page or None)
-SLUGS = {
-    "/2026/12/fixing-synced-user-aliases-stuck-on.html": "hybrid-exchange-primary-address-stuck-on-onmicrosoft",
-    "/2026/11/md-102-study-guide-25-scenario-based.html": "md-102-study-guide-intune-entra-id",
-    "/2026/11/microsoft-purview-protect-data-before-copilot.html": "microsoft-purview-data-protection-guide",
-    "/2026/11/how-much-customer-data-are-you-sharing.html": "customer-data-in-ai-prompts",
-    "/2026/11/a-comprehensive-guide-to-authentication.html": "authentication-methods-legacy-basic-mfa-modern",
-    "/2026/11/decoding-accepted-domains-in-exchange.html": "accepted-domains-exchange-server-and-online",
-    "/2026/11/fixing-mapiinitialize-failed-0x80004005.html": "outlook-mapiinitialize-failed-0x80004005",
-    "/2026/11/when-meeting-updates-quietly-disappear.html": "missing-meeting-updates-calendar-processing",
-    "/2026/11/spf-forwarding-srs-invisible-mechanics.html": "spf-forwarding-and-srs",
-    "/2026/11/bulk-hard-matching-entra-id-users-after.html": "bulk-hard-match-entra-id-users-after-ad-rebuild",
-    "/2025/06/unveiling-primary-mailbox-statistics.html": "primary-and-archive-mailbox-statistics",
-    "/2025/06/manage-dl-members-in-owa-without.html": "manage-distribution-list-members-in-owa",
-    "/2025/05/powershell-basics-for-office-365_17.html": "powershell-basics-microsoft-365-conditions-and-loops",
-    "/2025/05/powershell-basics-for-office-365_83.html": "powershell-basics-microsoft-365-objects-variables-pipelines",
-    "/2025/05/powershell-basics-for-office-365_4.html": "powershell-basics-microsoft-365-connect-graph-exchange",
-    "/2025/05/powershell-basics-for-office-365.html": "powershell-basics-microsoft-365-getting-started",
-    "/2025/04/troubleshooting-403-forbidden-error.html": "exchange-hybrid-migration-403-forbidden",
-    "/2025/04/exchange-online-management-v371.html": "exchange-online-management-3-7-1-authentication-error",
-    "/2025/04/segmenting-global-address-list-in-multi.html": "address-book-policies-segment-global-address-list",
-    "/2025/04/setting-up-company-holiday-calendar.html": "company-holiday-calendar-exchange-online",
-    "/2025/04/understanding-email-forwarding-in.html": "forwardingsmtpaddress-vs-forwardingaddress",
-    "/2025/04/unlock-enhanced-shared-mailbox.html": "add-shared-mailbox-as-additional-account-outlook",
-    "/2025/04/microsoft-365-office-update-channels.html": "microsoft-365-apps-update-channels",
-    "/2025/04/how-to-restrict-personal-booking-page.html": "restrict-personal-bookings-page-powershell",
-    "/2025/04/restoring-outlooks-navigation-pane-and.html": "restore-outlook-navigation-pane-mfcmapi",
-    "/2025/04/enhance-your-organizations-security.html": "first-contact-safety-tips-microsoft-365",
-    "/2025/04/resolving-microsoft-365-email-sending.html": "fix-email-sending-errors-535-5-7-3-and-5-7-57",
-    "/2025/04/clean-up-recoverable-items-folder-in.html": "clean-up-recoverable-items-folder",
-    "/2025/04/secure-and-efficient-room-scheduling.html": "restrict-room-booking-set-calendarprocessing",
-    "/2025/04/recovering-deleted-email-messages-in.html": "recover-deleted-email-exchange-online-powershell",
-    "/2025/04/upgrade-your-distribution-lists-to.html": "upgrade-distribution-lists-to-microsoft-365-groups",
 }
 
 TOPICS = {
@@ -61,10 +29,11 @@ TOPICS = {
     "Microsoft Graph": ("microsoft-graph", "Microsoft Graph", "Microsoft Graph PowerShell for users, licences and directory automation."),
 }
 
+# Featured on the home page: (post slug, small label, short card title)
 FEATURED = [
-    ("/2026/11/bulk-hard-matching-entra-id-users-after.html", "Hybrid identity", "Matching Entra ID users after an AD rebuild"),
-    ("/2026/11/spf-forwarding-srs-invisible-mechanics.html", "Email security", "Why forwarding changes the SPF result"),
-    ("/2025/06/unveiling-primary-mailbox-statistics.html", "Exchange reporting", "Checking primary and archive mailbox sizes"),
+    ("bulk-hard-match-entra-id-users-after-ad-rebuild", "Hybrid identity", "Matching Entra ID users after an AD rebuild"),
+    ("spf-forwarding-and-srs", "Email security", "Why forwarding changes the SPF result"),
+    ("primary-and-archive-mailbox-statistics", "Exchange reporting", "Checking primary and archive mailbox sizes"),
 ]
 
 STATS = [("9+", "years in IT"), ("10", "Microsoft certifications"), ("3,500+", "mailboxes migrated"), ("80+", "enterprise cases a month")]

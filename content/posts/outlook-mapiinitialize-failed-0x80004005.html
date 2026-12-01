@@ -1,0 +1,23 @@
+<div>
+<p>In this case, an application calling Outlook’s MAPI interface returned 0x80004005. Windows also reported that there was no default mail client. Here’s how the two symptoms narrowed the investigation.</p><h2 id="symptoms">
+       Symptoms
+    </h2>
+<ul><li>MAPIInitialize failed with error 0x80004005 == MAPI_E_CALL_FAILED</li><li>“There is either no default mail client or the current mail client cannot fulfill the messaging request.”</li></ul>
+<h2 id="what-resolved-it-in-this-order">
+       What resolved it (in this order)
+    </h2>
+<ol><li><strong>Set Classic Outlook as the default mail client &amp; file associations</strong> Settings → Apps → Default apps → <em>Outlook (Classic)</em> for Email, <strong>mailto:</strong>, .eml, .msg. (Avoid <em>New Outlook</em> for MAPI scenarios; it doesn’t support classic MAPI.)</li><li><strong>Add the missing Office paths to the System </strong>PATH Open <strong>System Properties → Environment Variables → Path (System)</strong> and add: <em>C:\Program Files\Microsoft Office\root\Office16;C:\Program Files\Microsoft Office\root\vfs\ProgramFilesCommonX64\Microsoft Shared\OFFICE16;%PATH%</em><div><strong>Alternatively, add the missing Office paths to the System PATH using PowerShell (Admin):</strong> <em>$paths=@('C:\Program Files\Microsoft Office\root\Office16','C:\Program Files\Microsoft Office\root\vfs\ProgramFilesCommonX64\Microsoft Shared\OFFICE16');$cur=[Environment]::GetEnvironmentVariable('Path','Machine');$ex=($cur -split ';')|%{$_.Trim()};$add=$paths|?{ -not ($ex -contains $_) };if($add){[Environment]::SetEnvironmentVariable('Path',($ex+$add -join ';'),'Machine');Write-Host 'System PATH updated:' ($add -join ', ')}else{Write-Host 'No changes—paths already present.'}</em></div></li><li><strong>Clean up registry leftover (if present)</strong> In HKLM\SOFTWARE\Microsoft\Windows Messaging Subsystem\MSMapiApps, ensure there’s <strong>no</strong> Version value. If it exists, remove/rename it (back up first).</li><li><strong>Restart</strong> to apply changes.</li><li><strong>If the issue persists</strong></li></ol>
+<blockquote>
+      These steps were validated end‑to‑end in our case and the fix confirmed, after which we closed the ticket. See: <a href="https://github.com/microsoft/mfcmapi/issues/367#issuecomment-620111116" rel="noopener" target="_blank">MFCMAPI Crash with Outlook - Monthly Channel Version 2003 · Issue #367 · microsoft/mfcmapi</a>
+</blockquote>
+<h2 id="notes-gotchas">
+       Notes &amp; gotchas
+    </h2>
+<ul><li>Ensure <strong>MFCMAPI bitness matches Outlook</strong> (x64 with x64). Mismatch causes classic failures.</li><li>If you temporarily set the PATH at a command prompt and it works, make it <strong>permanent</strong> via System PATH so desktop launches are consistent.</li><li>Back up the <strong>registry</strong> before edits. (Standard precaution echoed during the case.)</li></ul>
+<h2 id="takeaway">
+       Takeaway
+    </h2>
+<p>
+      When MAPI breaks post‑install or after updates, <strong>verify defaults</strong>, <strong>restore missing PATH entries</strong>, and <strong>clear legacy registry values</strong> before escalating. It’s a fast, low‑risk sequence that has proven effective in the field.
+    </p>
+<section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/office/client-developer/outlook/mapi/mapiinitialize" rel="noopener" target="_blank">MAPIInitialize</a></li></ul></section></div>
