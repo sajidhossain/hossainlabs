@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft 365 Office Update Channels: A Complete Guide | Hossain Labs</title>
+<meta name="description" content="Before changing a device’s Microsoft 365 Apps update channel, record its current channel and check what manages updates. You’ll need both details when you…">
+<link rel="canonical" href="https://hossainlabs.pages.dev/blog/microsoft-365-apps-update-channels/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hossain Labs">
+<meta property="og:title" content="Microsoft 365 Office Update Channels: A Complete Guide | Hossain Labs">
+<meta property="og:description" content="Before changing a device’s Microsoft 365 Apps update channel, record its current channel and check what manages updates. You’ll need both details when you…">
+<meta property="og:url" content="https://hossainlabs.pages.dev/blog/microsoft-365-apps-update-channels/">
+<meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1c2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2025-04-29T14:12:00.002000+06:00"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Microsoft 365 Office Update Channels: A Complete Guide", "description": "Before changing a device\u2019s Microsoft 365 Apps update channel, record its current channel and check what manages updates. You\u2019ll need both details when you\u2026", "datePublished": "2025-04-29T14:12:00.002000+06:00", "dateModified": "2026-12-01T03:19:53.944000+06:00", "author": {"@type": "Person", "name": "Md Sajid Hossain", "url": "https://hossainlabs.pages.dev/"}, "publisher": {"@type": "Person", "name": "Md Sajid Hossain"}, "mainEntityOfPage": "https://hossainlabs.pages.dev/blog/microsoft-365-apps-update-channels/", "keywords": "Entra ID & Intune", "image": "https://hossainlabs.pages.dev/assets/og.png"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#0b7a75"/><path d="M9 8v14M21 8v14M9 15h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4.5h6.5v6.5z" fill="#d6345b"/></svg><span>Hossain Labs</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#expertise">Expertise</a><a href="/#services">Services</a><a href="/#experience">Experience</a><a href="/blog/" aria-current=page>Blog</a><a class="cta" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="article-head"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="/topics/entra-id-intune/">Entra ID and Intune</a></p>
+  <div class="chips"><a href="/topics/entra-id-intune/">Entra ID and Intune</a></div>
+  <h1>Microsoft 365 Office Update Channels: A Complete Guide</h1>
+  <div class="meta"><span>By Md Sajid Hossain</span><span>29 April 2025</span><span>Updated 1 December 2026</span><span>1 min read</span></div>
+</div></header>
+<div class="wrap layout">
+  <div>
+    <div class="prose"><div><p>Before changing a device’s Microsoft 365 Apps update channel, record its current channel and check what manages updates. You’ll need both details when you verify the change.</p><h2 id="decide-which-release-cadence-the-device-needs">Decide which release cadence the device needs</h2><p>Current Channel receives features when they are ready. Monthly Enterprise Channel provides a predictable monthly release. In July 2026 Microsoft changed Semi-Annual Enterprise Channel to receive monthly feature and security updates. Its historical name is no longer a reliable guide to update frequency.</p><h2 id="identify-what-controls-the-device">Identify what controls the device</h2><p>Open an Office app and record the channel and build from File &gt; Account. Check whether Cloud Update, Intune, Group Policy, Configuration Manager or the Office Deployment Tool manages the installation. Change the setting in the management system that has precedence.</p><h2 id="example-using-the-office-deployment-tool">Example using the Office Deployment Tool</h2><p>For a device managed with ODT, save the following as channel.xml next to the Office Deployment Tool setup program. This example selects Monthly Enterprise Channel.</p><div class="code"><div class="code-bar">XML<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-xml">&lt;Configuration&gt;
+  &lt;Updates Channel="MonthlyEnterprise" /&gt;
+&lt;/Configuration&gt;</code></pre></div><div class="code"><div class="code-bar">Text<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-text">setup.exe /configure channel.xml</code></pre></div><h2 id="verify-after-the-update">Verify after the update</h2><p>Allow the client to check for and install the applicable build. Reopen an Office app and compare the channel and build with the values you recorded. If the assignment reverts, check the policy precedence before making another local change.</p><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/microsoft-365-apps/updates/overview-update-channels" rel="noopener" target="_blank">Overview of update channels for Microsoft 365 Apps - Microsoft 365 Apps</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-365-apps/updates/change-update-channels" rel="noopener" target="_blank">Change the update channel</a></li></ul></section></div></div>
+    <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
+      <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
+      <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>
+    <nav class="pager" aria-label="More articles"><a href="/blog/restrict-personal-bookings-page-powershell/"><small>Previous article</small>How to Restrict Personal Booking Page Creation for Specific Users in Exchange using PowerShell</a><a class="next" href="/blog/add-shared-mailbox-as-additional-account-outlook/"><small>Next article</small>Unlock Enhanced Shared Mailbox Functionality by Adding it as an Additional Account in Outlook</a></nav>
+  </div>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#decide-which-release-cadence-the-device-needs">Decide which release cadence the device needs</a></li><li><a href="#identify-what-controls-the-device">Identify what controls the device</a></li><li><a href="#example-using-the-office-deployment-tool">Example using the Office Deployment Tool</a></li><li><a href="#verify-after-the-update">Verify after the update</a></li><li><a href="#references">References</a></li></ol></aside>
+</div>
+</article>
+<section class="band related"><div class="wrap"><h2 class="section" style="font-size:30px">Related articles</h2><div class="cards"><a class="post-card" href="/blog/hybrid-exchange-primary-address-stuck-on-onmicrosoft/"><span class="chip c-teal">Entra ID and Intune</span><h3>Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange</h3><p>Stuck with alias@domain.onmicrosoft.com as a synced user&#x27;s primary address? Here&#x27;s how to fix it.</p><span class="more">Read article</span></a><a class="post-card" href="/blog/md-102-study-guide-intune-entra-id/"><span class="chip c-teal">Entra ID and Intune</span><h3>MD-102 Study Guide: 25 Scenario-Based Questions on Microsoft Intune and Entra ID</h3><p>Managing endpoints is more than enrolling devices and deploying applications. It also means understanding device identity, access control, security…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/authentication-methods-legacy-basic-mfa-modern/"><span class="chip c-teal">Security and compliance</span><h3>A Comprehensive Guide to Authentication Methods: Legacy, Basic, MFA, and Modern Authentication</h3><p>When an email client asks for a password, that prompt alone tells you little about how it signs in. Identify the protocol and authentication method…</p><span class="more">Read article</span></a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">© 2026 Md Sajid Hossain · Hossain Labs</p>
+    <nav aria-label="Footer">
+      <a href="/blog/">Blog</a><a href="/feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a>
+      <a href="https://www.upwork.com/freelancers/~01c3644f461703dbb0" rel="noopener">Upwork</a>
+      <a href="mailto:sajidhossain171007@outlook.com">Email</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

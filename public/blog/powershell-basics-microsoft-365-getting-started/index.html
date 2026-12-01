@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerShell Basics for Office 365 Administration (Episode 1) | Hossain Labs</title>
+<meta name="description" content="Start by running one command, reading its help, and inspecting the result. Those three habits make the longer Microsoft 365 examples easier to follow.">
+<link rel="canonical" href="https://hossainlabs.pages.dev/blog/powershell-basics-microsoft-365-getting-started/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hossain Labs">
+<meta property="og:title" content="PowerShell Basics for Office 365 Administration (Episode 1) | Hossain Labs">
+<meta property="og:description" content="Start by running one command, reading its help, and inspecting the result. Those three habits make the longer Microsoft 365 examples easier to follow.">
+<meta property="og:url" content="https://hossainlabs.pages.dev/blog/powershell-basics-microsoft-365-getting-started/">
+<meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1c2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2025-05-04T09:52:00.001000+06:00"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "PowerShell Basics for Office 365 Administration (Episode 1)", "description": "Start by running one command, reading its help, and inspecting the result. Those three habits make the longer Microsoft 365 examples easier to follow.", "datePublished": "2025-05-04T09:52:00.001000+06:00", "dateModified": "2026-12-01T03:18:54.884000+06:00", "author": {"@type": "Person", "name": "Md Sajid Hossain", "url": "https://hossainlabs.pages.dev/"}, "publisher": {"@type": "Person", "name": "Md Sajid Hossain"}, "mainEntityOfPage": "https://hossainlabs.pages.dev/blog/powershell-basics-microsoft-365-getting-started/", "keywords": "PowerShell", "image": "https://hossainlabs.pages.dev/assets/og.png"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#0b7a75"/><path d="M9 8v14M21 8v14M9 15h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4.5h6.5v6.5z" fill="#d6345b"/></svg><span>Hossain Labs</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#expertise">Expertise</a><a href="/#services">Services</a><a href="/#experience">Experience</a><a href="/blog/" aria-current=page>Blog</a><a class="cta" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="article-head"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="/topics/powershell/">PowerShell</a></p>
+  <div class="chips"><a href="/topics/powershell/">PowerShell</a></div>
+  <h1>PowerShell Basics for Office 365 Administration (Episode 1)</h1>
+  <div class="meta"><span>By Md Sajid Hossain</span><span>4 May 2025</span><span>Updated 1 December 2026</span><span>5 min read</span></div>
+</div></header>
+<div class="wrap layout solo">
+  <div>
+    <div class="prose"><div><p>Start by running one command, reading its help, and inspecting the result. Those three habits make the longer Microsoft 365 examples easier to follow.</p><h3 id="what-is-powershell" style="text-align:left"><strong>What is PowerShell?</strong></h3>
+<p>PowerShell is a
+command-line shell and a scripting language all in one. It is designed for <strong>system
+administration, task automation, and configuration management</strong>, particularly
+in Windows and cloud environments like <strong>Microsoft 365 (Office 365) and Azure</strong>.</p>
+<h3 id="how-to-install-powershell" style="text-align:left"><strong>How to Install
+PowerShell?</strong></h3>
+<p>PowerShell is
+pre-installed on Windows systems like Windows PowerShell. However, if you use a
+computer that runs Linux, macOS, or an older version of Windows, you need to
+install it. On macOS and Linux, PowerShell can be installed via package
+managers such as Homebrew (macOS) or apt/yum (Linux). See more: <a href="https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell?view=powershell-7.5" rel="noopener" target="_blank"><strong>Install PowerShell on Windows, Linux, and macOS</strong></a></p>
+<p><strong>Comparison
+between PowerShell and PowerShell ISE:</strong></p>
+<div class="table-wrap"><table>
+<tbody><tr>
+<td>
+<p><strong>Feature</strong></p>
+</td>
+<td>
+<p><strong>PowerShell
+  (Console)</strong></p>
+</td>
+<td>
+<p><strong>PowerShell ISE
+  (Integrated Scripting Environment)</strong></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Interface</strong></p>
+</td>
+<td>
+<p>Command-line
+  interface (CLI)</p>
+</td>
+<td>
+<p>Graphical User
+  Interface (GUI)</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Performance</strong></p>
+</td>
+<td>
+<p>Lightweight and
+  fast</p>
+</td>
+<td>
+<p>Heavier, slower
+  compared to console</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Script Editing</strong></p>
+</td>
+<td>
+<p>No built-in editor</p>
+</td>
+<td>
+<p>Built-in editor
+  with syntax highlighting</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Debugging</strong></p>
+</td>
+<td>
+<p>Basic</p>
+</td>
+<td>
+<p>Advanced debugging
+  tools (breakpoints, step-through)</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Auto-completion</strong></p>
+</td>
+<td>
+<p>Basic tab
+  completion</p>
+</td>
+<td>
+<p>IntelliSense with
+  suggestions and parameter info</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Multiline Editing</strong></p>
+</td>
+<td>
+<p>Limited</p>
+</td>
+<td>
+<p>Full multiline
+  scripting support</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Tooltips and Help</strong></p>
+</td>
+<td>
+<p>Limited</p>
+</td>
+<td>
+<p>Rich tooltips and
+  parameter help</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Customization</strong></p>
+</td>
+<td>
+<p>Highly
+  customizable (via profiles, themes)</p>
+</td>
+<td>
+<p>Limited
+  customization</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Cross-platform
+  Support</strong></p>
+</td>
+<td>
+<p>Yes (via
+  PowerShell Core - pwsh)</p>
+</td>
+<td>
+<p>No (Windows only)</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Development Status</strong></p>
+</td>
+<td>
+<p>Actively developed</p>
+</td>
+<td>
+<p>Deprecated (no
+  longer under active development by Microsoft)</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Use Case</strong></p>
+</td>
+<td>
+<p>Quick tasks,
+  automation, remote sessions</p>
+</td>
+<td>
+<p>Script writing,
+  testing, and debugging</p>
+</td>
+</tr>
+</tbody></table></div>
+<p><strong><em>Note:</em></strong><em> Microsoft no longer
+updates the PowerShell ISE. The ISE only works with <strong>Windows PowerShell 5.1</strong>.
+</em><a href="https://code.visualstudio.com/" rel="noopener" target="_blank"><strong><em>Visual Studio Code</em></strong></a><em>
+(VS Code) with the </em><a href="https://code.visualstudio.com/docs/languages/powershell" rel="noopener" target="_blank"><strong><em>PowerShell
+extension</em></strong></a><em> works with both versions of PowerShell.</em></p>
+<h3 id="determine-version-of-powershell" style="text-align:left"><strong>Determine Version of
+PowerShell:</strong></h3>
+<p>To determine your
+PowerShell version, just run this command in any PowerShell window (Windows
+PowerShell, PowerShell ISE, or PowerShell 7+):</p>
+<p>$PSVersionTable</p>
+<p><img alt="Article content" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiubMXXOlXUJ8AUkNtIR0MaRBoVSNOqRDwCMDYW-K8Frcd19KgZ_NrbQBnZ_VE2Ngg926YRK9MBCLQJB2hyKE0K7dYTFcEKX2HoA3QTROCVslGr5Y56ElKUqIZPxJCbAJl-lZiS2_tDy40Hntjwh8aHdndgZWN8ydT_W9MUrtXpqpsBXw8bemXuygllYUdd/s1600/image.png"/></p>
+<p><strong><em>Note:</em></strong><em> PowerShell version
+7 isn't a replacement for Windows PowerShell 5.1; it installs side-by-side with
+Windows PowerShell. Windows PowerShell version 5.1 and PowerShell version 7 are
+two different products.</em></p>
+<p><strong>Understanding
+PowerShell Execution Policies:</strong></p>
+<p>PowerShell <strong>Execution
+Policy</strong> is a safety setting in PowerShell that determines <strong>whether you’re
+allowed to run scripts</strong>, and under what conditions. By default, Windows will
+not allow you to run these scripts by just double-clicking the file. This is
+because malicious (or poorly written) scripts can cause a lot of accidental
+damage to your system.</p>
+<p>It’s not a security
+boundary, but more of a <strong>safety mechanism</strong> to prevent accidental script
+execution.</p>
+<p>You can set an
+execution policy for the local computer, current user, or a PowerShell session.
+You can also set execution policies for users and computers with Group Policy
+(GPO).</p>
+<p><strong>Types of Execution
+Policies:</strong></p><ul style="text-align:left"><li><strong><em>Restricted</em></strong><em>- Default. No scripts allowed. Interactive
+commands only.</em></li><li><strong><em>AllSigned</em></strong><em>- Only signed scripts (with a trusted
+certificate) can run.</em></li><li><strong><em>RemoteSigned</em></strong><em>- Local scripts can run.
+Internet/downloaded scripts must be signed.</em></li><li><strong><em>Unrestricted</em></strong><em>- All scripts can run. You’ll get a
+warning for downloaded ones.</em></li><li><strong><em>Bypass</em></strong><em>- No restrictions. Useful for automation,
+but risky if not controlled.</em></li></ul>
+<p>To see your current
+setting, run:</p>
+<p>Get-ExecutionPolicy</p>
+<p>Or, to see all
+levels (user/machine/etc.):</p>
+<p>Get-ExecutionPolicy
+-List</p>
+<p>Change Execution
+Policy (Recommended):</p>
+<p>Set-ExecutionPolicy
+-Scope CurrentUser -ExecutionPolicy RemoteSigned</p>
+<p>Before you change
+the execution policy, read the <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies" rel="noopener" target="_blank"><strong>about_Execution_Policies</strong></a> help article to understand
+the security implications.</p>
+<h3 id="understanding-office-365-powershell-cmdlets-functions-module" style="text-align:left"><strong>Understanding Office
+365 PowerShell Cmdlets, Functions, Modules, and Scripts</strong></h3>
+<p><strong>Cmdlets</strong> (pronounced <em>command-lets</em>)
+are lightweight PowerShell commands that perform specific administrative tasks.
+They follow a <strong>Verb-Noun</strong> naming convention (e.g., Get-, Set-, New-) and
+are designed for managing Office 365 services such as <strong>Exchange Online,
+SharePoint Online, Microsoft Teams, and Azure AD</strong>.</p>
+<p><strong>Examples:</strong></p><ul style="text-align:left"><li>Get-EXOMailbox
+– Retrieves mailbox details in Exchange Online.</li><li>Update-MgUser
+– Modifies a Microsoft Entra (Azure AD) user account.</li><li>Connect-SPOService
+– Establishes a connection to SharePoint Online.</li></ul>
+<p><strong>Functions</strong> are reusable blocks
+of PowerShell code that can accept parameters and return values. They help
+automate repetitive Office 365 tasks, such as user provisioning, license
+assignments, or report generation.</p>
+<p><strong>Example:</strong></p>
+<p>function
+Get-InactiveUsers {  </p>
+<p>    Get-MgUser -All | Where-Object {
+$_.LastLoginDateTime -lt (Get-Date).AddDays(-90) }  </p>
+<p>} </p>
+<p><strong>Modules</strong> are packages that
+contain related cmdlets, functions, and scripts for managing specific Office
+365 services. Microsoft provides official modules to interact with different
+workloads.</p>
+<p><strong>Key Office 365
+Modules:</strong></p><ul style="text-align:left"><li><strong>Exchange Online</strong> (ExchangeOnlineManagement) – Manages
+mailboxes and distribution groups.</li><li><strong>Microsoft Graph</strong> (Microsoft.Graph) – Controls users, groups,
+and permissions via Graph API.</li><li><strong>SharePoint Online</strong> (PnP.PowerShell) – Handles SharePoint and
+OneDrive automation.</li></ul>
+<p><strong>Usage:</strong></p>Install-Module Microsoft.Graph -Force<br/>Import-Module Microsoft.Graph.Users
+<p><strong>Scripts</strong> (.ps1 files) are
+collections of PowerShell commands that automate complex Office 365 workflows,
+such as bulk user management, security policy enforcement, or audit log
+exports.</p>
+<p><strong>Example Script:</strong></p>
+# Gets all Office 365 users and exports to CSV<br/>Get-MgUser -All | Select-Object DisplayName, UserPrincipalName | Export-Csv -Path "C:\Users\AllUsers.csv" -NoTypeInformation<br/>Write-Host "User list exported successfully!"
+<p><strong>Execution:</strong></p>
+<ul type="disc">
+<li>Run
+     scripts via <strong>.\script.ps1</strong> in PowerShell.</li>
+<li>Schedule
+     them in <strong>Task Scheduler</strong> for automated runs.</li>
+</ul>
+<p><strong>Get-Help in Office
+365</strong></p>
+<p>The Get-Help cmdlet
+is a valuable resource when managing Office 365 environments through
+PowerShell. It provides detailed information about various cmdlets and their
+usage.</p>
+<p><strong>Example:</strong></p>
+<p>To get help on the
+Connect-ExchangeOnline cmdlet, which is used to establish a connection to
+Exchange Online in Office 365:</p>
+<p>Get-Help
+Connect-ExchangeOnline</p>
+<p><img alt="Article content" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhR_Gijug2Tj2_qMLDJhhNbqP9XFoGzYU-YEwmWMfLR9GWPp6Az3rKpxdf_5vSZoDJkGYDwa2xO93ONkccUJdoZL5yvsqMNkAn3WquR-GUZ0VKLGyr1izuVRFO0CHmre-jOmXU0Xdaeh7_EXoro8Dhy8Z7P8Feq1t4Hc2te9N1SuZbmYyAWjpm0QEMvDCqA/s1600/image.png"/></p>
+<p>This command will
+show the syntax, parameters, and usage examples for connecting to Exchange
+Online.</p>
+<p>You can also get
+detailed help on a specific parameter by using the -Parameter flag. For
+instance, to get help on the PropertySets parameter for the Get-EXOMailbox
+cmdlet:</p>
+<p>Get-Help
+Get-EXOMailbox -Parameter PropertySets</p>
+<p><img alt="Article content" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhjJsJYRLvJ-AHGEIrs_kcWuhn_yCba8HOAsw7FZ0ViNcgO7ZREYi9k4J-fIkxSoRhcnyeO4s0ac_JYfZ386iPp4FF3suf031yMSJaZMgB_7nJfSNX5WtyRqV70T3b41g-wy8RAvIDWlJLivthKI3Yd4q7bMo1F5F29fTtMxqHLIaUYPhx2CsetconTVaC0/s1600/image.png"/></p>
+<p>Additionally, you
+can view online documentation directly by adding the -Online flag:</p>
+<p>Get-Help
+Connect-ExchangeOnline -Online</p>
+<p>This will open the
+official Microsoft documentation for this cmdlet in your browser.</p>
+<p><img alt="Article content" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiaXPGgk1qv1ti2hxObwNjlsn4MVQW57VqGCijui0X6FXEVfQxtXW8HqqQHp-9Q0_Li-t75trQeRrHp3gHjyTtpDvFFoVe-QUtH24Wv0VFGTuBIXQGSyfMarxM6_BeBgP7CeXG8pxpcSdz14ciktLRBISjcm2nmUzdJnCLlmQSftXrqPKYa47Hv5_Hq8SWk/s1600/image.png"/></p>
+<h3 id="get-command-in-powershell" style="text-align:left"><strong>Get-Command in
+PowerShell</strong></h3>
+<p>The Get-Command
+cmdlet allows you to discover all available commands for managing your Office
+365 environment, including those for Exchange Online, Teams, SharePoint, and
+more.</p>
+<p><strong>Example 1:</strong></p>
+<p>To list all cmdlets
+related to Exchange Online management, use the following command:</p>
+<p>Get-Command -Module
+ExchangeOnlineManagement</p>
+<p><img alt="Article content" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizG-r3yT8gDidbiiVdWnX9ICHLNG31WyajmOUjV48wWBwbF2z_D5V8jYybbtYTD5zuebzOd-2nsD_gz3Ei5h5LsYbJCdoGiC47aK0ogYdKyQek3qBE0LgE4hgkfOGzZ1Q5GC2WK9zwCsQjo54PGESOseCuym-trQG4TvIDW4Zr3yk3mjrMyTAySSYafz5H/s1600/image.png"/></p>
+<p>This will return all
+available cmdlets within the ExchangeOnlineManagement module, which is commonly
+used for Exchange Online tasks such as managing mailboxes and mail flow.</p>
+<p><strong>Example 2:</strong></p>
+<p>To search for a
+specific type of command, such as all cmdlets that manage users, you can filter
+by the -Type parameter:</p>
+<p>Get-Command -Type
+Cmdlet | Where-Object { $_.Name -like "*User*" }</p>
+<p><img alt="Article content" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg6ZhESWds9ploMqxUQU2zDTNuZ75QcKMsXgXv50lFBQ1rXP1boC-Z-jPY1_w6Db_LAKkGfReNiFXeTL1B6LHoHGR2Dbp1ayuZmjBqtw7DTLFHkv2bIbUftDQsCvY4xs2gmv0BbZI7oCmHjK6s2jUKxg646jqodEuhxTzRVv7DENZCQaXktgTCCCe6z9ZKL/s1600/image.png"/></p>
+<p>The output depends on the modules installed in the session. With Microsoft.Graph.Users installed, look for Get-MgUser and Update-MgUser.</p><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/powershell/scripting/learn/tutorials/01-discover-powershell" rel="noopener" target="_blank">Discover PowerShell - PowerShell</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell" rel="noopener" target="_blank">Install PowerShell on Windows, Linux, and macOS</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies" rel="noopener" target="_blank">about_Execution_Policies</a></li></ul></section></div></div>
+    <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
+      <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
+      <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>
+    <nav class="pager" aria-label="More articles"><a href="/blog/exchange-hybrid-migration-403-forbidden/"><small>Previous article</small>Troubleshooting the &quot;403 Forbidden&quot; Error During Exchange Hybrid Mailbox Migrations</a><a class="next" href="/blog/powershell-basics-microsoft-365-connect-graph-exchange/"><small>Next article</small>PowerShell Basics for Office 365 Administration (Episode 2)</a></nav>
+  </div>
+  
+</div>
+</article>
+<section class="band related"><div class="wrap"><h2 class="section" style="font-size:30px">Related articles</h2><div class="cards"><a class="post-card" href="/blog/hybrid-exchange-primary-address-stuck-on-onmicrosoft/"><span class="chip c-teal">Entra ID and Intune</span><h3>Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange</h3><p>Stuck with alias@domain.onmicrosoft.com as a synced user&#x27;s primary address? Here&#x27;s how to fix it.</p><span class="more">Read article</span></a><a class="post-card" href="/blog/bulk-hard-match-entra-id-users-after-ad-rebuild/"><span class="chip c-teal">Entra ID and Intune</span><h3>Bulk Hard-Matching Entra ID Users After an On-Premises AD Rebuild</h3><p>After an on-premises directory rebuild, around 6,000 users were in scope for synchronization. Some users had two identities: the original account with…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/primary-and-archive-mailbox-statistics/"><span class="chip c-teal">Exchange Online</span><h3>Unveiling Primary Mailbox Statistics</h3><p>A mailbox storage report should tell you which mailboxes are largest and how many items they contain. Check primary and archive usage separately before…</p><span class="more">Read article</span></a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">© 2026 Md Sajid Hossain · Hossain Labs</p>
+    <nav aria-label="Footer">
+      <a href="/blog/">Blog</a><a href="/feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a>
+      <a href="https://www.upwork.com/freelancers/~01c3644f461703dbb0" rel="noopener">Upwork</a>
+      <a href="mailto:sajidhossain171007@outlook.com">Email</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

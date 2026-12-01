@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerShell Basics for Office 365 Administration (Episode 2) | Hossain Labs</title>
+<meta name="description" content="Choose the module for the task before opening a session. This walkthrough covers the connection you need for directory queries and the separate connection…">
+<link rel="canonical" href="https://hossainlabs.pages.dev/blog/powershell-basics-microsoft-365-connect-graph-exchange/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hossain Labs">
+<meta property="og:title" content="PowerShell Basics for Office 365 Administration (Episode 2) | Hossain Labs">
+<meta property="og:description" content="Choose the module for the task before opening a session. This walkthrough covers the connection you need for directory queries and the separate connection…">
+<meta property="og:url" content="https://hossainlabs.pages.dev/blog/powershell-basics-microsoft-365-connect-graph-exchange/">
+<meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1c2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2025-05-04T10:05:00.001000+06:00"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "PowerShell Basics for Office 365 Administration (Episode 2)", "description": "Choose the module for the task before opening a session. This walkthrough covers the connection you need for directory queries and the separate connection\u2026", "datePublished": "2025-05-04T10:05:00.001000+06:00", "dateModified": "2026-12-01T03:18:48.518000+06:00", "author": {"@type": "Person", "name": "Md Sajid Hossain", "url": "https://hossainlabs.pages.dev/"}, "publisher": {"@type": "Person", "name": "Md Sajid Hossain"}, "mainEntityOfPage": "https://hossainlabs.pages.dev/blog/powershell-basics-microsoft-365-connect-graph-exchange/", "keywords": "Exchange Online, PowerShell, Microsoft Graph", "image": "https://hossainlabs.pages.dev/assets/og.png"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#0b7a75"/><path d="M9 8v14M21 8v14M9 15h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4.5h6.5v6.5z" fill="#d6345b"/></svg><span>Hossain Labs</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#expertise">Expertise</a><a href="/#services">Services</a><a href="/#experience">Experience</a><a href="/blog/" aria-current=page>Blog</a><a class="cta" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="article-head"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="/topics/exchange-online/">Exchange Online</a></p>
+  <div class="chips"><a href="/topics/exchange-online/">Exchange Online</a><a href="/topics/powershell/">PowerShell</a><a href="/topics/microsoft-graph/">Microsoft Graph</a></div>
+  <h1>PowerShell Basics for Office 365 Administration (Episode 2)</h1>
+  <div class="meta"><span>By Md Sajid Hossain</span><span>4 May 2025</span><span>Updated 1 December 2026</span><span>1 min read</span></div>
+</div></header>
+<div class="wrap layout">
+  <div>
+    <div class="prose"><div><p>Choose the module for the task before opening a session. This walkthrough covers the connection you need for directory queries and the separate connection used for Exchange administration.</p><h2 id="install-the-modules-you-need">Install the modules you need</h2><p>For directory users, start with Microsoft Graph. Use ExchangeOnlineManagement for mailbox administration. Install the modules under the account that will run the examples.</p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Install-Module</span> Microsoft.Graph.Users <span class="t-param">-Scope</span> CurrentUser
+<span class="t-cmd">Install-Module</span> ExchangeOnlineManagement <span class="t-param">-Scope</span> CurrentUser</code></pre></div><h2 id="read-a-directory-user">Read a directory user</h2><p>Sign in to the intended tenant. For this delegated example, request the permission that lets you read basic profiles. Your organization’s consent policy still applies.</p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Connect-MgGraph</span> <span class="t-param">-Scopes</span> <span class="t-str">"User.ReadBasic.All"</span>
+<span class="t-cmd">Get-MgContext</span> | <span class="t-cmd">Select-Object</span> Account, TenantId, Scopes
+<span class="t-cmd">Get-MgUser</span> <span class="t-param">-Top</span> <span class="t-num">5</span> | <span class="t-cmd">Select-Object</span> DisplayName, UserPrincipalName</code></pre></div><h2 id="read-a-mailbox">Read a mailbox</h2><p>Connect separately to Exchange Online with an account that can read mailbox information. The Graph connection does not grant Exchange PowerShell permissions.</p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Connect-ExchangeOnline</span>
+<span class="t-cmd">Get-EXOMailbox</span> <span class="t-param">-ResultSize</span> <span class="t-num">5</span> | <span class="t-cmd">Select-Object</span> DisplayName, PrimarySmtpAddress</code></pre></div><h2 id="close-the-sessions">Close the sessions</h2><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Disconnect-ExchangeOnline</span> <span class="t-param">-Confirm</span>:<span class="t-var">$false</span>
+<span class="t-cmd">Disconnect-MgGraph</span></code></pre></div><p>If an older script uses Connect-MsolService or Connect-AzureAD, identify the operation and migrate it before running the script. Neither legacy module is a prerequisite for the exercises here.</p><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/powershell/microsoftgraph/migration-steps" rel="noopener" target="_blank">Migrate directory scripts to Microsoft Graph</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/microsoftgraph/get-started" rel="noopener" target="_blank">Get started with Microsoft Graph PowerShell</a></li></ul></section></div></div>
+    <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
+      <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
+      <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>
+    <nav class="pager" aria-label="More articles"><a href="/blog/powershell-basics-microsoft-365-getting-started/"><small>Previous article</small>PowerShell Basics for Office 365 Administration (Episode 1)</a><a class="next" href="/blog/powershell-basics-microsoft-365-objects-variables-pipelines/"><small>Next article</small>PowerShell Basics for Office 365 Administration (Episode 3)</a></nav>
+  </div>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#install-the-modules-you-need">Install the modules you need</a></li><li><a href="#read-a-directory-user">Read a directory user</a></li><li><a href="#read-a-mailbox">Read a mailbox</a></li><li><a href="#close-the-sessions">Close the sessions</a></li><li><a href="#references">References</a></li></ol></aside>
+</div>
+</article>
+<section class="band related"><div class="wrap"><h2 class="section" style="font-size:30px">Related articles</h2><div class="cards"><a class="post-card" href="/blog/hybrid-exchange-primary-address-stuck-on-onmicrosoft/"><span class="chip c-teal">Entra ID and Intune</span><h3>Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange</h3><p>Stuck with alias@domain.onmicrosoft.com as a synced user&#x27;s primary address? Here&#x27;s how to fix it.</p><span class="more">Read article</span></a><a class="post-card" href="/blog/bulk-hard-match-entra-id-users-after-ad-rebuild/"><span class="chip c-teal">Entra ID and Intune</span><h3>Bulk Hard-Matching Entra ID Users After an On-Premises AD Rebuild</h3><p>After an on-premises directory rebuild, around 6,000 users were in scope for synchronization. Some users had two identities: the original account with…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/primary-and-archive-mailbox-statistics/"><span class="chip c-teal">Exchange Online</span><h3>Unveiling Primary Mailbox Statistics</h3><p>A mailbox storage report should tell you which mailboxes are largest and how many items they contain. Check primary and archive usage separately before…</p><span class="more">Read article</span></a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">© 2026 Md Sajid Hossain · Hossain Labs</p>
+    <nav aria-label="Footer">
+      <a href="/blog/">Blog</a><a href="/feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a>
+      <a href="https://www.upwork.com/freelancers/~01c3644f461703dbb0" rel="noopener">Upwork</a>
+      <a href="mailto:sajidhossain171007@outlook.com">Email</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

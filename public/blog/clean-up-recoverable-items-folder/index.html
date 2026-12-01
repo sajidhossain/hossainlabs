@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean up the Recoverable Items Folder in Exchange Online | Hossain Labs</title>
+<meta name="description" content="Before acting on a full Recoverable Items folder, identify what is consuming space and which retention settings apply. The reason the items are still…">
+<link rel="canonical" href="https://hossainlabs.pages.dev/blog/clean-up-recoverable-items-folder/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hossain Labs">
+<meta property="og:title" content="Clean up the Recoverable Items Folder in Exchange Online | Hossain Labs">
+<meta property="og:description" content="Before acting on a full Recoverable Items folder, identify what is consuming space and which retention settings apply. The reason the items are still…">
+<meta property="og:url" content="https://hossainlabs.pages.dev/blog/clean-up-recoverable-items-folder/">
+<meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1c2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2025-04-29T09:54:00+06:00"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Clean up the Recoverable Items Folder in Exchange Online", "description": "Before acting on a full Recoverable Items folder, identify what is consuming space and which retention settings apply. The reason the items are still\u2026", "datePublished": "2025-04-29T09:54:00+06:00", "dateModified": "2026-12-01T03:20:41.565000+06:00", "author": {"@type": "Person", "name": "Md Sajid Hossain", "url": "https://hossainlabs.pages.dev/"}, "publisher": {"@type": "Person", "name": "Md Sajid Hossain"}, "mainEntityOfPage": "https://hossainlabs.pages.dev/blog/clean-up-recoverable-items-folder/", "keywords": "Microsoft Purview, Exchange Online", "image": "https://hossainlabs.pages.dev/assets/og.png"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#0b7a75"/><path d="M9 8v14M21 8v14M9 15h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4.5h6.5v6.5z" fill="#d6345b"/></svg><span>Hossain Labs</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#expertise">Expertise</a><a href="/#services">Services</a><a href="/#experience">Experience</a><a href="/blog/" aria-current=page>Blog</a><a class="cta" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="article-head"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="/topics/microsoft-purview/">Microsoft Purview</a></p>
+  <div class="chips"><a href="/topics/microsoft-purview/">Microsoft Purview</a><a href="/topics/exchange-online/">Exchange Online</a></div>
+  <h1>Clean up the Recoverable Items Folder in Exchange Online</h1>
+  <div class="meta"><span>By Md Sajid Hossain</span><span>29 April 2025</span><span>Updated 1 December 2026</span><span>1 min read</span></div>
+</div></header>
+<div class="wrap layout">
+  <div>
+    <div class="prose"><div><p>Before acting on a full Recoverable Items folder, identify what is consuming space and which retention settings apply. The reason the items are still there determines the next step.</p><h2 id="find-the-folder-that-is-growing">Find the folder that is growing</h2><p>In Exchange Online PowerShell, query the Recoverable Items subtree for the affected mailbox. Record the folder names, item counts and sizes before changing anything.</p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Get-EXOMailboxFolderStatistics</span> <span class="t-param">-Identity</span> user@contoso.com <span class="t-param">-FolderScope</span> RecoverableItems |
+    <span class="t-cmd">Select-Object</span> Name, ItemsInFolder, FolderSize</code></pre></div><h2 id="establish-what-must-be-retained">Establish what must be retained</h2><p>Check with the retention or eDiscovery owner for applicable mailbox holds, organization-wide policies, labels and delay holds. A mailbox-level flag alone does not establish that content can be removed. Record the applicable requirements alongside the folder report.</p><h2 id="choose-the-workflow-for-the-actual-problem">Choose the workflow for the actual problem</h2><p>For a storage issue, investigate the folders and retention settings with the service owner. For a narrowly scoped incident involving specific messages, use the Microsoft Purview eDiscovery procedure for your case type. Review an export report of matching items before approving a purge.</p><p>PowerShell search-and-purge can process up to 10 items per mailbox per action. The supported Graph workflow for eligible premium cases allows up to 100 per location. These limits are part of an incident-response workflow. Repeated purges are unsuitable for emptying a mailbox.</p><h2 id="if-the-mailbox-is-on-hold">If the mailbox is on hold</h2><p>A hard delete can leave items preserved in Recoverable Items. If an exceptional deletion is required, obtain authorization from the records or legal owner and follow Microsoft’s dedicated procedure for held mailboxes. Verify the resulting folder statistics against the initial report.</p><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/purview/edisc-search-mailbox-data" rel="noopener" target="_blank">Find and delete email messages in eDiscovery</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-exomailboxfolderstatistics" rel="noopener" target="_blank">Inspect mailbox folder statistics</a></li><li><a href="https://learn.microsoft.com/en-us/purview/edisc-hold-delete-recoverable-items" rel="noopener" target="_blank">Recoverable Items in mailboxes on hold</a></li></ul></section></div></div>
+    <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
+      <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
+      <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>
+    <nav class="pager" aria-label="More articles"><a href="/blog/restrict-room-booking-set-calendarprocessing/"><small>Previous article</small>Secure and Efficient Room Scheduling: Restricting Access with Set-CalendarProcessing</a><a class="next" href="/blog/fix-email-sending-errors-535-5-7-3-and-5-7-57/"><small>Next article</small>Resolving Microsoft 365 Email Sending Errors: 535 5.7.3 and 5.7.57</a></nav>
+  </div>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#find-the-folder-that-is-growing">Find the folder that is growing</a></li><li><a href="#establish-what-must-be-retained">Establish what must be retained</a></li><li><a href="#choose-the-workflow-for-the-actual-problem">Choose the workflow for the actual problem</a></li><li><a href="#if-the-mailbox-is-on-hold">If the mailbox is on hold</a></li><li><a href="#references">References</a></li></ol></aside>
+</div>
+</article>
+<section class="band related"><div class="wrap"><h2 class="section" style="font-size:30px">Related articles</h2><div class="cards"><a class="post-card" href="/blog/hybrid-exchange-primary-address-stuck-on-onmicrosoft/"><span class="chip c-teal">Entra ID and Intune</span><h3>Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange</h3><p>Stuck with alias@domain.onmicrosoft.com as a synced user&#x27;s primary address? Here&#x27;s how to fix it.</p><span class="more">Read article</span></a><a class="post-card" href="/blog/microsoft-purview-data-protection-guide/"><span class="chip c-teal">Copilot and AI</span><h3>What Is Data Protection? A Practical Guide to Microsoft Purview in the Age of AI</h3><p>Alice hears two colleagues mention Project Obsidian. Curious, she asks Microsoft 365 Copilot what the project is about. The answer includes a summary and…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/customer-data-in-ai-prompts/"><span class="chip c-teal">Copilot and AI</span><h3>How Much Customer Data Are You Sharing When You Ask AI to Rewrite an Email?</h3><p>A customer questions a charge on their latest invoice. You write a reply in Bangla, then open your personal ChatGPT account to polish the English. You…</p><span class="more">Read article</span></a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">© 2026 Md Sajid Hossain · Hossain Labs</p>
+    <nav aria-label="Footer">
+      <a href="/blog/">Blog</a><a href="/feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a>
+      <a href="https://www.upwork.com/freelancers/~01c3644f461703dbb0" rel="noopener">Upwork</a>
+      <a href="mailto:sajidhossain171007@outlook.com">Email</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

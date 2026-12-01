@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange | Hossain Labs</title>
+<meta name="description" content="Stuck with alias@domain.onmicrosoft.com as a synced user&#x27;s primary address? Here&#x27;s how to fix it.">
+<link rel="canonical" href="https://hossainlabs.pages.dev/blog/hybrid-exchange-primary-address-stuck-on-onmicrosoft/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hossain Labs">
+<meta property="og:title" content="Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange | Hossain Labs">
+<meta property="og:description" content="Stuck with alias@domain.onmicrosoft.com as a synced user&#x27;s primary address? Here&#x27;s how to fix it.">
+<meta property="og:url" content="https://hossainlabs.pages.dev/blog/hybrid-exchange-primary-address-stuck-on-onmicrosoft/">
+<meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1c2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2026-12-01T03:04:59.625000+06:00"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange", "description": "Stuck with alias@domain.onmicrosoft.com as a synced user's primary address? Here's how to fix it.", "datePublished": "2026-12-01T03:04:59.625000+06:00", "dateModified": "2026-12-01T03:16:04.322000+06:00", "author": {"@type": "Person", "name": "Md Sajid Hossain", "url": "https://hossainlabs.pages.dev/"}, "publisher": {"@type": "Person", "name": "Md Sajid Hossain"}, "mainEntityOfPage": "https://hossainlabs.pages.dev/blog/hybrid-exchange-primary-address-stuck-on-onmicrosoft/", "keywords": "Entra ID & Intune, Exchange Online, PowerShell", "image": "https://hossainlabs.pages.dev/assets/og.png"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#0b7a75"/><path d="M9 8v14M21 8v14M9 15h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4.5h6.5v6.5z" fill="#d6345b"/></svg><span>Hossain Labs</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#expertise">Expertise</a><a href="/#services">Services</a><a href="/#experience">Experience</a><a href="/blog/" aria-current=page>Blog</a><a class="cta" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="article-head"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="/topics/entra-id-intune/">Entra ID and Intune</a></p>
+  <div class="chips"><a href="/topics/entra-id-intune/">Entra ID and Intune</a><a href="/topics/exchange-online/">Exchange Online</a><a href="/topics/powershell/">PowerShell</a></div>
+  <h1>Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange</h1>
+  <div class="meta"><span>By Md Sajid Hossain</span><span>1 December 2026</span><span>2 min read</span></div>
+</div></header>
+<div class="wrap layout solo">
+  <div>
+    <div class="prose"><div>
+<p style="text-align:center;font-style:italic;color:#555">Stuck with <code>alias@domain.onmicrosoft.com</code> as a synced user's primary address? Here's how to fix it.</p>
+<div style="background-color:#f9f9f9;padding:20px;border-radius:8px;margin-bottom:20px">
+<p>In hybrid Exchange environments, this is a common issue: a user's primary email address is stuck on the <code>onmicrosoft.com</code> domain. It usually happens when the user is synced from on-premises Active Directory and their mail attributes weren't set up correctly in AD. Because the user is synced, AD is the source of authority, so you can't change the address directly in Exchange Online.</p>
+</div>
+<div style="background-color:#fff8e1;border-left:4px solid #f0a500;padding:15px 20px;border-radius:4px;margin-bottom:20px">
+<p><strong>Try this first:</strong> In most cases, you can fix this without breaking sync. Make sure the custom domain (for example, <code>contoso.com</code>) is verified in your Microsoft 365 tenant. Then, in on-premises AD, set the user's <code>mail</code> attribute and add <code>SMTP:john.doe@contoso.com</code> (uppercase <code>SMTP</code> = primary) to <code>proxyAddresses</code>. Run a delta sync. Use the method below only if that doesn't work.</p>
+</div>
+<h2 id="step-by-step-guide">Step-by-Step Guide</h2>
+<ol>
+<li><strong>Isolate the User:</strong> In Active Directory, move the user's account from its synced Organizational Unit (OU) to a non-synced OU. This temporarily breaks the sync.</li>
+<li><strong>Initiate Delta Sync:</strong> Run a delta sync with Microsoft Entra Connect (formerly Azure AD Connect):
+      <div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Start-ADSyncSyncCycle</span> <span class="t-param">-PolicyType</span> Delta</code></pre></div>
+</li>
+<li><strong>Verify Deletion:</strong> Confirm the user appears under <strong>Deleted users</strong> in the Microsoft 365 admin center or the Microsoft Entra admin center. Deleted users are kept for 30 days, so finish the next step well within that window.</li>
+<li><strong>Restore and Re-license:</strong> Restore the user and, <strong>crucially</strong>, reassign the correct mailbox license.</li>
+<li><strong>Cloud-Only Status:</strong> The user is now a cloud-only account, so you can change their addresses in Exchange Online.</li>
+<li>
+<strong>Set the Correct Primary Address (PowerShell):</strong> Add the address on your custom domain as the primary (uppercase <code>SMTP:</code>):
+      <div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Set-Mailbox</span> <span class="t-param">-Identity</span> <span class="t-str">"john.doe@contoso.onmicrosoft.com"</span> <span class="t-param">-EmailAddresses</span> @{add=<span class="t-str">"SMTP:john.doe@contoso.com"</span>}</code></pre></div>
+</li>
+<li>
+<strong>Remove Old Alias (Optional):</strong> Remove the old alias if you no longer need it. Keep at least one <code>onmicrosoft.com</code> address if your environment relies on it for routing (for example, the hybrid <code>mail.onmicrosoft.com</code> address).
+      <div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Set-Mailbox</span> <span class="t-param">-Identity</span> <span class="t-str">"john.doe@contoso.com"</span> <span class="t-param">-EmailAddresses</span> @{remove=<span class="t-str">"smtp:john.doe@contoso.onmicrosoft.com"</span>}</code></pre></div>
+</li>
+<li><strong>Update On-Premises AD to Match:</strong> Before re-syncing, update the user's <code>mail</code> and <code>proxyAddresses</code> attributes in on-premises AD to match the new addresses. Once the user syncs again, AD becomes the source of authority again and <strong>will overwrite</strong> any changes made only in the cloud.</li>
+<li><strong>Re-delete from Microsoft Entra ID:</strong> Delete the cloud user again so the on-premises account can match back to it.</li>
+<li><strong>Return to Synced OU:</strong> Move the user's AD account back to its original synced OU.</li>
+<li><strong>Execute Delta Sync:</strong> Run another delta sync from your Entra Connect server.</li>
+<li><strong>Verify Update:</strong> The user reappears as a synced user with the updated primary address. Confirm with <code>Get-Mailbox john.doe@contoso.com | Select PrimarySmtpAddress, EmailAddresses</code>.</li>
+</ol>
+<h2 id="important-considerations">Important Considerations</h2>
+<ul>
+<li><strong>Test First:</strong> Try this on a test account before using it on a production mailbox.</li>
+<li><strong>Downtime:</strong> The user may lose access to mail, Teams, and other services between the deletion and the restore. Schedule this outside working hours.</li>
+<li><strong>License Check:</strong> Always confirm the mailbox license is active and mail flow works afterwards.</li>
+<li><strong>Data Integrity:</strong> The mailbox is kept as long as the user is restored within the 30-day soft-delete window. Never permanently delete the user during this process.</li>
+</ul>
+<div style="background-color:#f9f9f9;padding:20px;border-radius:8px;margin-top:30px">
+<p style="font-style:italic;text-align:center;color:#555">This approach is particularly useful for company rebranding, mergers, or domain migrations, where controlling user aliases is crucial.</p>
+</div>
+</div></div>
+    <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
+      <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
+      <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>
+    <nav class="pager" aria-label="More articles"><a href="/blog/md-102-study-guide-intune-entra-id/"><small>Previous article</small>MD-102 Study Guide: 25 Scenario-Based Questions on Microsoft Intune and Entra ID</a></nav>
+  </div>
+  
+</div>
+</article>
+<section class="band related"><div class="wrap"><h2 class="section" style="font-size:30px">Related articles</h2><div class="cards"><a class="post-card" href="/blog/bulk-hard-match-entra-id-users-after-ad-rebuild/"><span class="chip c-teal">Entra ID and Intune</span><h3>Bulk Hard-Matching Entra ID Users After an On-Premises AD Rebuild</h3><p>After an on-premises directory rebuild, around 6,000 users were in scope for synchronization. Some users had two identities: the original account with…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/primary-and-archive-mailbox-statistics/"><span class="chip c-teal">Exchange Online</span><h3>Unveiling Primary Mailbox Statistics</h3><p>A mailbox storage report should tell you which mailboxes are largest and how many items they contain. Check primary and archive usage separately before…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/manage-distribution-list-members-in-owa/"><span class="chip c-teal">Exchange Online</span><h3>Manage DL Members in OWA Without Allowing DL Creation – A Practical Solution</h3><p>A group owner needs to update membership in Outlook on the web. Granting the ability to create other groups would give the owner more access than the task…</p><span class="more">Read article</span></a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">© 2026 Md Sajid Hossain · Hossain Labs</p>
+    <nav aria-label="Footer">
+      <a href="/blog/">Blog</a><a href="/feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a>
+      <a href="https://www.upwork.com/freelancers/~01c3644f461703dbb0" rel="noopener">Upwork</a>
+      <a href="mailto:sajidhossain171007@outlook.com">Email</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

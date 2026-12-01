@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerShell Basics for Office 365 Administration (Episode 4): Conditional Logic and Looping Structures | Hossain Labs</title>
+<meta name="description" content="A Microsoft 365 report often starts with a condition: which accounts should appear? This episode uses conditions to select records and loops to process them.">
+<link rel="canonical" href="https://hossainlabs.pages.dev/blog/powershell-basics-microsoft-365-conditions-and-loops/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hossain Labs">
+<meta property="og:title" content="PowerShell Basics for Office 365 Administration (Episode 4): Conditional Logic and Looping Structures | Hossain Labs">
+<meta property="og:description" content="A Microsoft 365 report often starts with a condition: which accounts should appear? This episode uses conditions to select records and loops to process them.">
+<meta property="og:url" content="https://hossainlabs.pages.dev/blog/powershell-basics-microsoft-365-conditions-and-loops/">
+<meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1c2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2025-05-17T10:55:00.003000+06:00"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "PowerShell Basics for Office 365 Administration (Episode 4): Conditional Logic and Looping Structures", "description": "A Microsoft 365 report often starts with a condition: which accounts should appear? This episode uses conditions to select records and loops to process them.", "datePublished": "2025-05-17T10:55:00.003000+06:00", "dateModified": "2026-12-01T03:18:18.582000+06:00", "author": {"@type": "Person", "name": "Md Sajid Hossain", "url": "https://hossainlabs.pages.dev/"}, "publisher": {"@type": "Person", "name": "Md Sajid Hossain"}, "mainEntityOfPage": "https://hossainlabs.pages.dev/blog/powershell-basics-microsoft-365-conditions-and-loops/", "keywords": "PowerShell, Microsoft Graph", "image": "https://hossainlabs.pages.dev/assets/og.png"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#0b7a75"/><path d="M9 8v14M21 8v14M9 15h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4.5h6.5v6.5z" fill="#d6345b"/></svg><span>Hossain Labs</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#expertise">Expertise</a><a href="/#services">Services</a><a href="/#experience">Experience</a><a href="/blog/" aria-current=page>Blog</a><a class="cta" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="article-head"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="/topics/powershell/">PowerShell</a></p>
+  <div class="chips"><a href="/topics/powershell/">PowerShell</a><a href="/topics/microsoft-graph/">Microsoft Graph</a></div>
+  <h1>PowerShell Basics for Office 365 Administration (Episode 4): Conditional Logic and Looping Structures</h1>
+  <div class="meta"><span>By Md Sajid Hossain</span><span>17 May 2025</span><span>Updated 1 December 2026</span><span>11 min read</span></div>
+</div></header>
+<div class="wrap layout">
+  <div>
+    <div class="prose"><div><p>A Microsoft 365 report often starts with a condition: which accounts should appear? This episode uses conditions to select records and loops to process them.</p><div id="post-body-123456789">
+<div>
+<p>However, administration tasks often involve dealing with many objects (users, mailboxes, licenses) or performing actions only when certain conditions are met. Manually running commands for each item or decision is tedious and prone to errors. This is where the true power of scripting comes in, using conditional logic to make decisions and looping structures to process multiple items efficiently.</p>
+<div>
+<p>Use Microsoft Graph PowerShell for the directory examples. Mailbox examples use Exchange Online PowerShell.</p></div>
+<p>In this episode, we will dive deep into how you can make your scripts smart enough to decide what to do and powerful enough to handle your entire Office 365 tenant using Graph PowerShell.</p>
+<h2 id="the-power-of-decision-conditional-logic-if-elseif-else">The Power of Decision: Conditional Logic (If, ElseIf, Else)</h2>
+<p>Conditional logic allows your script to execute different blocks of code based on whether a specific condition is true or false. The most common structure for this in PowerShell is the If statement.</p>
+<p>The basic syntax looks like this:</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-kw">If</span> (condition) {
+    <span class="t-com"># Code to execute if the condition is TRUE</span>
+}</code></pre></div>
+<p>You can extend this with an Else block to specify what happens if the condition is false:</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-kw">If</span> (condition) {
+    <span class="t-com"># Code to execute if the condition is TRUE</span>
+} <span class="t-kw">Else</span> {
+    <span class="t-com"># Code to execute if the condition is FALSE</span>
+}</code></pre></div>
+<p>For multiple conditions, you use ElseIf:</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-kw">If</span> (condition1) {
+    <span class="t-com"># Code if condition1 is TRUE</span>
+} <span class="t-kw">ElseIf</span> (condition2) {
+    <span class="t-com"># Code if condition1 is FALSE, but condition2 is TRUE</span>
+} <span class="t-kw">ElseIf</span> (condition3) {
+    <span class="t-com"># Code if condition1 and condition2 are FALSE, but condition3 is TRUE</span>
+} <span class="t-kw">Else</span> {
+    <span class="t-com"># Code if none of the above conditions are TRUE</span>
+}</code></pre></div>
+<h3 id="comparison-operators">Comparison Operators</h3>
+<p>Conditions are built using comparison operators to compare values. Here are some frequently used ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-eq</code></td>
+<td>Equal to</td>
+</tr>
+<tr>
+<td><code>-ne</code></td>
+<td>Not equal to</td>
+</tr>
+<tr>
+<td><code>-gt</code></td>
+<td>Greater than</td>
+</tr>
+<tr>
+<td><code>-lt</code></td>
+<td>Less than</td>
+</tr>
+<tr>
+<td><code>-ge</code></td>
+<td>Greater than or equal to</td>
+</tr>
+<tr>
+<td><code>-le</code></td>
+<td>Less than or equal to</td>
+</tr>
+<tr>
+<td><code>-like</code></td>
+<td>Matches a wildcard pattern (e.g., *-Admin*)</td>
+</tr>
+<tr>
+<td><code>-notlike</code></td>
+<td>Does not match a wildcard pattern</td>
+</tr>
+<tr>
+<td><code>-match</code></td>
+<td>Matches a regular expression pattern</td>
+</tr>
+<tr>
+<td><code>-notmatch</code></td>
+<td>Does not match a regular expression pattern</td>
+</tr>
+<tr>
+<td><code>-contains</code></td>
+<td>Collection contains the value</td>
+</tr>
+<tr>
+<td><code>-notcontains</code></td>
+<td>Collection does not contain the value</td>
+</tr>
+<tr>
+<td><code>-in</code></td>
+<td>Value is in the collection</td>
+</tr>
+<tr>
+<td><code>-notin</code></td>
+<td>Value is not in the collection</td>
+</tr>
+<tr>
+<td><code>-is</code></td>
+<td>Object is of a specific .NET type</td>
+</tr>
+<tr>
+<td><code>-isnot</code></td>
+<td>Object is not of a specific .NET type</td>
+</tr>
+</tbody>
+</table></div>
+<p>You can also use <code>-not</code> or <code>!</code> to negate a condition.</p>
+<h3 id="checking-user-license-status">Checking User License Status</h3>
+<p>With Microsoft Graph PowerShell, checking license status is different. The IsLicensed property doesn't exist directly on the user object retrieved by default. Instead, you check if the user has any assignedLicenses. You need to request the AssignedLicenses property specifically when getting the user.</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Connect-MgGraph</span> <span class="t-param">-Scopes</span> <span class="t-str">"User.Read.All"</span>, <span class="t-str">"Directory.Read.All"</span>
+<span class="t-var">$UserPrincipalName</span> = <span class="t-str">"khalid@saudakori.onmicrosoft.com"</span>
+<span class="t-var">$User</span> = <span class="t-cmd">Get-MgUser</span> <span class="t-param">-UserId</span> <span class="t-var">$UserPrincipalName</span> <span class="t-param">-Select</span> UserPrincipalName, DisplayName, AssignedLicenses <span class="t-param">-ErrorAction</span> SilentlyContinue
+
+<span class="t-kw">If</span> (<span class="t-var">$User</span> <span class="t-op">-ne</span> <span class="t-var">$null</span>)
+{
+    <span class="t-kw">If</span> (<span class="t-var">$User</span>.AssignedLicenses.Count <span class="t-op">-gt</span> <span class="t-num">0</span>)
+    {
+        <span class="t-cmd">Write-Host</span> <span class="t-str">"$($User.UserPrincipalName) is licensed."</span>
+    }
+    <span class="t-kw">Else</span>
+    {
+        <span class="t-cmd">Write-Host</span> <span class="t-str">"$($User.UserPrincipalName) is NOT licensed."</span>
+    }
+}
+<span class="t-kw">Else</span>
+{
+    <span class="t-cmd">Write-Warning</span> <span class="t-str">"User $UserPrincipalName not found."</span>
+}</code></pre></div>
+<div>
+<p><strong>Note:</strong> Get-MgUser defaults to selecting only a few properties. Always use -Select or -Property to request additional properties you need, like AssignedLicenses, Department, etc.</p>
+</div>
+<h3 id="checking-mailbox-size">Checking Mailbox Size</h3>
+<p>This example still uses the Exchange Online module, as mailbox statistics are not available directly via the Graph Users endpoint in the same way.</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Connect-ExchangeOnline</span>
+<span class="t-var">$MailboxStats</span> = <span class="t-cmd">Get-EXOMailboxStatistics</span> <span class="t-param">-Identity</span> <span class="t-str">"khalid@saudakori.onmicrosoft.com"</span> <span class="t-param">-ErrorAction</span> SilentlyContinue
+
+<span class="t-kw">if</span> (<span class="t-var">$MailboxStats</span> <span class="t-op">-ne</span> <span class="t-var">$null</span>){
+    <span class="t-var">$SizeBytes</span> = <span class="t-var">$MailboxStats</span>.TotalItemSize.Value.ToBytes()
+
+    <span class="t-com"># Define 1 Gigabyte in bytes</span>
+    $<span class="t-num">1GB</span> = <span class="t-num">1GB</span>
+
+    <span class="t-com"># Convert bytes to gigabytes and round to 2 decimal places</span>
+    <span class="t-var">$SizeGB</span> = [math]::Round(<span class="t-var">$SizeBytes</span> / $<span class="t-num">1GB</span>, <span class="t-num">2</span>)
+
+    <span class="t-com"># Get the display name of the mailbox owner from the stats</span>
+    <span class="t-var">$DisplayName</span> = <span class="t-var">$MailboxStats</span>.DisplayName
+
+    <span class="t-com"># Conditional checks based on mailbox size in GB</span>
+    <span class="t-kw">if</span> (<span class="t-var">$SizeGB</span> <span class="t-op">-gt</span> <span class="t-num">50</span>)
+    {
+        <span class="t-cmd">Write-Warning</span> <span class="t-str">"$DisplayName mailbox size is $SizeGB GB, exceeding 50 GB."</span>
+    }
+    <span class="t-kw">elseif</span> (<span class="t-var">$SizeGB</span> <span class="t-op">-gt</span> <span class="t-num">20</span>)
+    {
+        <span class="t-cmd">Write-Host</span> <span class="t-str">"$DisplayName mailbox size is $SizeGB GB, within limits but growing."</span>
+    }
+    <span class="t-kw">else</span>
+    {
+        <span class="t-cmd">Write-Host</span> <span class="t-str">"$DisplayName mailbox size is $SizeGB GB, well within limits."</span>
+    }
+}
+<span class="t-kw">else</span>
+{
+    <span class="t-cmd">Write-Warning</span> <span class="t-str">"Mailbox not found."</span>
+}</code></pre></div>
+<h2 id="handling-multiple-cases-the-switch-statement">Handling Multiple Cases: The Switch Statement</h2>
+<p>When you have a single value or expression that you want to compare against multiple possible values, the Switch statement can make your code cleaner than a long If/ElseIf chain.</p>
+<p>The basic syntax is:</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-kw">Switch</span> (value or expression) {
+    <span class="t-str">"Value1"</span> {
+        <span class="t-com"># Code if value matches "Value1"</span>
+    }
+    <span class="t-str">"Value2"</span> {
+        <span class="t-com"># Code if value matches "Value2"</span>
+    }
+    Default {
+        <span class="t-com"># Code if value matches none of the above (Optional)</span>
+    }
+}</code></pre></div>
+<h3 id="acting-based-on-user-job-title">Acting Based on User Job Title</h3>
+<p>Suppose you want to perform different actions based on a user's Job Title using Graph. We need to request the JobTitle property using -Select.</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Connect-MgGraph</span> <span class="t-param">-Scopes</span> <span class="t-str">"User.Read.All"</span>, <span class="t-str">"Group.ReadWrite.All"</span>, <span class="t-str">"Directory.ReadWrite.All"</span>
+<span class="t-var">$UserPrincipalName</span> = <span class="t-str">"khalid@saudakori.onmicrosoft.com"</span>
+<span class="t-var">$User</span> = <span class="t-cmd">Get-MgUser</span> <span class="t-param">-UserId</span> <span class="t-var">$UserPrincipalName</span> <span class="t-param">-Select</span> UserPrincipalName, DisplayName, JobTitle <span class="t-param">-ErrorAction</span> SilentlyContinue
+
+<span class="t-kw">If</span> (<span class="t-var">$User</span> <span class="t-op">-ne</span> <span class="t-var">$null</span> <span class="t-op">-and</span> <span class="t-op">-not</span> [string]::IsNullOrEmpty(<span class="t-var">$User</span>.JobTitle))
+{
+    <span class="t-cmd">Write-Host</span> <span class="t-str">"Processing user $($User.DisplayName) with Job Title: $($User.JobTitle)"</span>
+    <span class="t-kw">Switch</span> (<span class="t-var">$User</span>.JobTitle)
+    {
+        <span class="t-str">"Software Engineer"</span>
+        {
+            <span class="t-cmd">Write-Host</span> <span class="t-str">"$($User.DisplayName) is a Software Engineer. You could assign a Visual Studio subscription license or add to a 'Engineering' security group."</span>
+        }
+        <span class="t-str">"Project Manager"</span>
+        {
+            <span class="t-cmd">Write-Host</span> <span class="t-str">"$($User.DisplayName) is a Project Manager. You could assign a Project Online license or add to a 'Project Management' security group."</span>
+        }
+        <span class="t-str">"Analyst"</span>
+        {
+            <span class="t-cmd">Write-Host</span> <span class="t-str">"$($User.DisplayName) is an Analyst. You could ensure they have a Power BI Pro license."</span>
+        }
+        Default
+        {
+            <span class="t-cmd">Write-Host</span> <span class="t-str">"$($User.DisplayName) has the job title $($User.JobTitle). No specific actions defined for this title."</span>
+        }
+    }
+}
+<span class="t-kw">ElseIf</span> (<span class="t-var">$User</span> <span class="t-op">-ne</span> <span class="t-var">$null</span>)
+{
+    <span class="t-cmd">Write-Warning</span> <span class="t-str">"$($User.DisplayName) does not have a job title specified."</span>
+}
+<span class="t-kw">Else</span>
+{
+    <span class="t-cmd">Write-Warning</span> <span class="t-str">"User $UserPrincipalName not found."</span>
+}</code></pre></div>
+<h2 id="repeating-actions-looping-structures">Repeating Actions: Looping Structures</h2>
+<p>Loops are essential for automation. They allow you to execute a block of code multiple times, often iterating over a collection of items. PowerShell offers several types of loops; the most common for Office 365 administration are ForEach and ForEach-Object.</p>
+<h3 id="the-foreach-loop">The ForEach Loop</h3>
+<p>The ForEach loop is designed to iterate over a collection of items (like an array or a list of objects returned by a cmdlet).</p>
+<p>The syntax is:</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-kw">ForEach</span> (<span class="t-var">$item</span> <span class="t-kw">in</span> <span class="t-var">$collection</span>) {
+    <span class="t-com"># Code to execute for each $item in the $collection</span>
+}</code></pre></div>
+<p>Inside the loop, the variable $item (you can name it anything, like $user, $mailbox, etc.) holds the current item being processed in that iteration.</p>
+<h4>Processing a List of Users</h4>
+<p>Let's get a list of all users and display their display name and UPN using Graph. We use -All to retrieve all pages of results from Graph and -Select to ensure we get the properties we need.</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Connect-MgGraph</span> <span class="t-param">-Scopes</span> <span class="t-str">"User.Read.All"</span>
+<span class="t-var">$Users</span> = <span class="t-cmd">Get-MgUser</span> <span class="t-param">-All</span> <span class="t-param">-Select</span> UserPrincipalName, DisplayName
+
+<span class="t-cmd">Write-Host</span> <span class="t-str">"Starting user processing..."</span>
+
+<span class="t-kw">ForEach</span> (<span class="t-var">$user</span> <span class="t-kw">in</span> <span class="t-var">$Users</span>)
+{
+    <span class="t-cmd">Write-Host</span> <span class="t-str">"Processing user: $($user.DisplayName) - $($user.UserPrincipalName)"</span>
+    <span class="t-com"># Add more complex logic here if needed</span>
+}
+<span class="t-cmd">Write-Host</span> <span class="t-str">"Finished user processing."</span></code></pre></div>
+<p>This retrieves user objects into the $Users variable (including all pages thanks to -All), and then the ForEach loop processes each user object one by one, making its properties available via $user.</p>
+<h3 id="the-foreach-object-cmdlet">The ForEach-Object Cmdlet</h3>
+<p>While the ForEach loop works on a collection stored in a variable, the ForEach-Object cmdlet is designed to work with the pipeline. This is incredibly common in PowerShell scripting because it allows you to process objects as they come down the pipeline, often without needing to store the entire collection in memory first.</p>
+<p>The syntax typically uses the $_ automatic variable, which represents the current object in the pipeline:</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Command-ThatOutputsObjects</span> | ForEach-Object {
+    <span class="t-com"># Code to execute for each object ($_) coming from the pipeline</span>
+}</code></pre></div>
+<p>Or using the alias %:</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Command-ThatOutputsObjects</span> | % {
+    <span class="t-com"># Code using $_</span>
+}</code></pre></div>
+<h4>Processing Users Directly from the Pipeline</h4>
+<p>This achieves a similar result to the ForEach loop example but uses the pipeline with Graph. Remember to use -Select on Get-MgUser to ensure the required properties are in the objects coming down the pipeline.</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Connect-MgGraph</span> <span class="t-param">-Scopes</span> <span class="t-str">"User.Read.All"</span>
+
+<span class="t-cmd">Get-MgUser</span> <span class="t-param">-All</span> <span class="t-param">-Select</span> UserPrincipalName, DisplayName | ForEach-Object {
+    <span class="t-cmd">Write-Host</span> <span class="t-str">"Processing user: $($_.DisplayName) - $($_.UserPrincipalName)"</span>
+    <span class="t-com"># Add more complex logic here if needed</span>
+}</code></pre></div>
+<div>
+<p><strong>When to use ForEach loop vs. ForEach-Object cmdlet?</strong></p>
+<p><strong>ForEach Loop:</strong> Use when you need to work with the entire collection before processing begins, or if your script structure feels cleaner storing the collection first. With Get-MgUser -All, the -All parameter often handles the paging complexity for you, so you get the full collection anyway before the loop starts, making the distinction less critical for this specific Graph cmdlet compared to older modules.</p>
+<p><strong>ForEach-Object Cmdlet:</strong> Use when processing objects directly from the pipeline is more efficient (especially for very large datasets when the source cmdlet supports streaming) or when chaining multiple cmdlets together using the pipeline is desired. It's also very useful when the objects you want to process come from the pipeline, not just a variable. This is often considered the more "PowerShell way" of processing collections.</p>
+</div>
+<h3 id="other-loops-for-while-do">Other Loops (For, While, Do)</h3>
+<p>PowerShell also has For, While, and Do...While loops, which are less common for iterating over object collections in typical Office 365 tasks but useful for other scenarios:</p>
+<ul>
+<li><strong>For:</strong> Used for running a script block a specific number of times, based on a counter.</li>
+<li><strong>While:</strong> Runs a script block while a condition is true, checking the condition before executing the block. Useful for waiting for a state change.</li>
+<li><strong>Do...While / Do...Until:</strong> Runs a script block at least once, checking the condition after executing the block. Useful for retries.</li>
+</ul>
+<p>We won't focus on these as much for O365 object processing basics, but be aware they exist for more complex scripting needs.</p>
+<h2 id="combining-loops-and-conditions">Combining Loops and Conditions</h2>
+<p>The real power emerges when you combine conditional logic within loops. This allows you to iterate through a collection and perform different actions or filter items based on specific criteria.</p>
+<p>A very common pattern is using ForEach-Object with an If statement inside.</p>
+<h3 id="finding-large-mailboxes-and-taking-action">Finding Large Mailboxes and Taking Action</h3>
+<p>This example remains the same as it uses the Exchange Online module, which is still current for mailbox administration.</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Connect-ExchangeOnline</span>
+
+<span class="t-var">$MailboxSizeThresholdMB</span> = <span class="t-num">100</span>
+
+<span class="t-cmd">Get-Mailbox</span> <span class="t-param">-ResultSize</span> Unlimited | ForEach-Object {
+    <span class="t-var">$UserMailbox</span> = <span class="t-var">$_</span>
+    <span class="t-var">$Stats</span> = <span class="t-cmd">Get-MailboxStatistics</span> <span class="t-param">-Identity</span> <span class="t-var">$UserMailbox</span>.Identity
+    <span class="t-var">$SizeString</span> = <span class="t-var">$Stats</span>.TotalItemSize.ToString()  <span class="t-com"># e.g., "95.2 MB (99,800,000 bytes)" or "1.23 GB (1,320,000,000 bytes)"</span>
+
+    <span class="t-kw">if</span> (<span class="t-var">$SizeString</span> <span class="t-op">-match</span> <span class="t-str">"^([\d\.]+)\s+(MB|GB)"</span>) {
+        <span class="t-var">$SizeValue</span> = [double]<span class="t-var">$matches</span>[<span class="t-num">1</span>]
+        <span class="t-var">$SizeUnit</span> = <span class="t-var">$matches</span>[<span class="t-num">2</span>]
+
+        <span class="t-com"># Convert GB to MB if needed</span>
+        <span class="t-kw">if</span> (<span class="t-var">$SizeUnit</span> <span class="t-op">-eq</span> <span class="t-str">"GB"</span>) {
+            <span class="t-var">$MailboxSizeMB</span> = [math]::Round(<span class="t-var">$SizeValue</span> * <span class="t-num">1024</span>, <span class="t-num">2</span>)
+        } <span class="t-kw">else</span> {
+            <span class="t-var">$MailboxSizeMB</span> = <span class="t-var">$SizeValue</span>
+        }
+
+        <span class="t-kw">if</span> (<span class="t-var">$MailboxSizeMB</span> <span class="t-op">-gt</span> <span class="t-var">$MailboxSizeThresholdMB</span>) {
+            <span class="t-cmd">Write-Warning</span> <span class="t-str">"$($UserMailbox.DisplayName) is large ($MailboxSizeMB MB). Checking forwarding..."</span>
+
+            <span class="t-kw">if</span> (<span class="t-var">$UserMailbox</span>.ForwardingAddress <span class="t-op">-ne</span> <span class="t-var">$null</span>) {
+                <span class="t-cmd">Write-Host</span> <span class="t-str">"--&gt; $($UserMailbox.DisplayName) has forwarding enabled to $($UserMailbox.ForwardingAddress)."</span>
+                <span class="t-cmd">Write-Host</span> <span class="t-str">"--&gt; Forwarding disabled for $($UserMailbox.DisplayName)."</span>  <span class="t-com"># Optional action</span>
+            } <span class="t-kw">else</span> {
+                <span class="t-cmd">Write-Host</span> <span class="t-str">"--&gt; $($UserMailbox.DisplayName) does not have forwarding enabled."</span>
+            }
+        }
+    }
+}</code></pre></div>
+<p>In this script:</p>
+<ul>
+<li>We get all mailboxes and their statistics.</li>
+<li>We pipe each mailbox statistics object to ForEach-Object.</li>
+<li>Inside the loop, we calculate the size in MB.</li>
+<li>An If statement checks if the size exceeds our threshold.</li>
+<li>If it exceeds the threshold, we write a warning and then get the corresponding Mailbox object (because statistics don't contain forwarding info).</li>
+<li>Another If statement checks the ForwardingAddress property.</li>
+<li>If forwarding is set, we report it and could use Set-Mailbox to disable it (the line is commented out for safety).</li>
+</ul>
+<p>This demonstrates how you can process items individually within a loop and make decisions about each item based on its properties.</p>
+<h2 id="filtering-with-where-object">Filtering with Where-Object</h2>
+<p>Before we conclude, it's worth mentioning the Where-Object cmdlet, which is frequently used before or in conjunction with loops/pipeline processing. Where-Object filters objects from the pipeline based on a condition. It's essentially a way to apply conditional logic before sending objects further down the pipeline.</p>
+<p>Syntax:</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Command-ThatOutputsObjects</span> | <span class="t-cmd">Where-Object</span> { condition using <span class="t-var">$_</span> } | <span class="t-cmd">Another-Command</span></code></pre></div>
+<p>Or using the alias ?:</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Command-ThatOutputsObjects</span> | ? { condition using <span class="t-var">$_</span> } | <span class="t-cmd">Another-Command</span></code></pre></div>
+<h3 id="get-only-unlicensed-users">Get only unlicensed users</h3>
+<p>Using Graph, we filter based on the AssignedLicenses.Count being zero. Remember to -Select AssignedLicenses when retrieving the users.</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Connect-MgGraph</span> <span class="t-param">-Scopes</span> <span class="t-str">"User.Read.All"</span>, <span class="t-str">"Directory.Read.All"</span> <span class="t-com"># User.Read.All might be sufficient</span>
+
+<span class="t-cmd">Get-MgUser</span> <span class="t-param">-All</span> <span class="t-param">-Property</span> UserPrincipalName, DisplayName, AssignedLicenses, CreatedDateTime |
+    <span class="t-cmd">Where-Object</span> {<span class="t-var">$_</span>.AssignedLicenses.Count <span class="t-op">-eq</span> <span class="t-num">0</span>} |
+    <span class="t-cmd">Select-Object</span> DisplayName, UserPrincipalName, CreatedDateTime</code></pre></div>
+<p>This pipes all users (retrieved with -All and relevant -Select properties) to Where-Object. Where-Object filters them, keeping only those where the AssignedLicenses collection count is 0. The resulting filtered collection is then sent to Select-Object. This is often more efficient than looping through all users and using an If inside to check the license status, although for very large tenants, consider server-side filtering with -Filter if the condition supports it efficiently via OData.</p>
+<p>You can combine Where-Object with ForEach-Object:</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Connect-MgGraph</span> <span class="t-param">-Scopes</span> <span class="t-str">"User.Read.All"</span>, <span class="t-str">"Directory.Read.All"</span>
+
+<span class="t-cmd">Get-MgUser</span> <span class="t-param">-All</span> <span class="t-param">-Select</span> UserPrincipalName, DisplayName, AssignedLicenses |
+    <span class="t-cmd">Where-Object</span> {<span class="t-var">$_</span>.AssignedLicenses.Count <span class="t-op">-eq</span> <span class="t-num">0</span>} |
+    ForEach-Object {
+        <span class="t-cmd">Write-Host</span> <span class="t-str">"$($_.DisplayName) ($($_.UserPrincipalName)) is unlicensed. Consider license assignment."</span>
+        <span class="t-com"># Add code here to perform action on unlicensed users (requires LicenseAssignment.ReadWrite.All scope for assignment)</span>
+    }</code></pre></div>
+<p>This is a powerful pattern: Filter first using Where-Object, then process the smaller, relevant set of objects using ForEach-Object.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Mastering conditional logic and looping structures is a crucial step in automating your Office 365 administration tasks with PowerShell. Using the Microsoft Graph PowerShell module for user and group management, you can now write scripts that:</p>
+<ul>
+<li>Make decisions based on user properties (retrieved with -Select), mailbox sizes, and more.</li>
+<li>Process entire lists of users, mailboxes, groups, etc., efficiently, leveraging Graph's capabilities.</li>
+<li>Combine decisions and loops to perform targeted actions on specific subsets of your environment.</li>
+</ul>
+<p>We've covered the fundamental If/ElseIf/Else for decision making and the vital ForEach loop and ForEach-Object cmdlet for iterating over collections retrieved from Graph (remembering to -Select necessary properties), including how Where-Object can be used for efficient filtering.</p>
+<p>Keep practicing these concepts using Microsoft Graph PowerShell! Try writing scripts to:</p>
+<ul>
+<li>Find users without a specific property set (e.g., Department, JobTitle).</li>
+<li>List mailboxes with specific features enabled or disabled using Exchange Online cmdlets within a loop.</li>
+<li>Identify users who are members of certain Graph groups (Get-MgUserMemberOf) and potentially process them.</li>
+<li>Identify inactive users based on SignInActivity property (requires specific scope and might need Graph API calls if cmdlet doesn't expose it easily, but the conditional/loop logic applies).</li>
+</ul>
+</div></div><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_foreach?view=powershell-7.5" rel="noopener" target="_blank">about_Foreach - PowerShell</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_if" rel="noopener" target="_blank">about_If - PowerShell</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/microsoftgraph/migration-steps" rel="noopener" target="_blank">Migrate directory scripts to Microsoft Graph</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/get-mgusermemberof" rel="noopener" target="_blank">Read direct memberships</a></li></ul></section></div></div>
+    <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
+      <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
+      <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>
+    <nav class="pager" aria-label="More articles"><a href="/blog/powershell-basics-microsoft-365-objects-variables-pipelines/"><small>Previous article</small>PowerShell Basics for Office 365 Administration (Episode 3)</a><a class="next" href="/blog/manage-distribution-list-members-in-owa/"><small>Next article</small>Manage DL Members in OWA Without Allowing DL Creation – A Practical Solution</a></nav>
+  </div>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-power-of-decision-conditional-logic-if-elseif-else">The Power of Decision: Conditional Logic (If, ElseIf, Else)</a></li><li><a href="#handling-multiple-cases-the-switch-statement">Handling Multiple Cases: The Switch Statement</a></li><li><a href="#repeating-actions-looping-structures">Repeating Actions: Looping Structures</a></li><li><a href="#combining-loops-and-conditions">Combining Loops and Conditions</a></li><li><a href="#filtering-with-where-object">Filtering with Where-Object</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#references">References</a></li></ol></aside>
+</div>
+</article>
+<section class="band related"><div class="wrap"><h2 class="section" style="font-size:30px">Related articles</h2><div class="cards"><a class="post-card" href="/blog/bulk-hard-match-entra-id-users-after-ad-rebuild/"><span class="chip c-teal">Entra ID and Intune</span><h3>Bulk Hard-Matching Entra ID Users After an On-Premises AD Rebuild</h3><p>After an on-premises directory rebuild, around 6,000 users were in scope for synchronization. Some users had two identities: the original account with…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/powershell-basics-microsoft-365-connect-graph-exchange/"><span class="chip c-teal">Exchange Online</span><h3>PowerShell Basics for Office 365 Administration (Episode 2)</h3><p>Choose the module for the task before opening a session. This walkthrough covers the connection you need for directory queries and the separate connection…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/hybrid-exchange-primary-address-stuck-on-onmicrosoft/"><span class="chip c-teal">Entra ID and Intune</span><h3>Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange</h3><p>Stuck with alias@domain.onmicrosoft.com as a synced user&#x27;s primary address? Here&#x27;s how to fix it.</p><span class="more">Read article</span></a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">© 2026 Md Sajid Hossain · Hossain Labs</p>
+    <nav aria-label="Footer">
+      <a href="/blog/">Blog</a><a href="/feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a>
+      <a href="https://www.upwork.com/freelancers/~01c3644f461703dbb0" rel="noopener">Upwork</a>
+      <a href="mailto:sajidhossain171007@outlook.com">Email</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

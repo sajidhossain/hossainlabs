@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exchange Online Management v3.7.1 Authentication Error | Hossain Labs</title>
+<meta name="description" content="The sign-in error reads “A window handle must be configured.” Record the module version and how PowerShell was started before changing the sign-in method.">
+<link rel="canonical" href="https://hossainlabs.pages.dev/blog/exchange-online-management-3-7-1-authentication-error/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hossain Labs">
+<meta property="og:title" content="Exchange Online Management v3.7.1 Authentication Error | Hossain Labs">
+<meta property="og:description" content="The sign-in error reads “A window handle must be configured.” Record the module version and how PowerShell was started before changing the sign-in method.">
+<meta property="og:url" content="https://hossainlabs.pages.dev/blog/exchange-online-management-3-7-1-authentication-error/">
+<meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1c2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2025-04-29T15:00:00.001000+06:00"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Exchange Online Management v3.7.1 Authentication Error", "description": "The sign-in error reads \u201cA window handle must be configured.\u201d Record the module version and how PowerShell was started before changing the sign-in method.", "datePublished": "2025-04-29T15:00:00.001000+06:00", "dateModified": "2026-12-01T03:19:06.220000+06:00", "author": {"@type": "Person", "name": "Md Sajid Hossain", "url": "https://hossainlabs.pages.dev/"}, "publisher": {"@type": "Person", "name": "Md Sajid Hossain"}, "mainEntityOfPage": "https://hossainlabs.pages.dev/blog/exchange-online-management-3-7-1-authentication-error/", "keywords": "Exchange Online, PowerShell", "image": "https://hossainlabs.pages.dev/assets/og.png"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#0b7a75"/><path d="M9 8v14M21 8v14M9 15h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4.5h6.5v6.5z" fill="#d6345b"/></svg><span>Hossain Labs</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#expertise">Expertise</a><a href="/#services">Services</a><a href="/#experience">Experience</a><a href="/blog/" aria-current=page>Blog</a><a class="cta" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="article-head"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="/topics/exchange-online/">Exchange Online</a></p>
+  <div class="chips"><a href="/topics/exchange-online/">Exchange Online</a><a href="/topics/powershell/">PowerShell</a></div>
+  <h1>Exchange Online Management v3.7.1 Authentication Error</h1>
+  <div class="meta"><span>By Md Sajid Hossain</span><span>29 April 2025</span><span>Updated 1 December 2026</span><span>1 min read</span></div>
+</div></header>
+<div class="wrap layout">
+  <div>
+    <div class="prose"><div><p>The sign-in error reads “A window handle must be configured.” Record the module version and how PowerShell was started before changing the sign-in method.</p><h2 id="identify-the-sign-in-context">Identify the sign-in context</h2><p>ExchangeOnlineManagement started using Web Account Manager (WAM) by default in version 3.7.0. A script that worked in a console may behave differently when launched under another user or from a scheduled task.</p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Get-Module</span> ExchangeOnlineManagement <span class="t-param">-ListAvailable</span> |
+    <span class="t-cmd">Select-Object</span> Name, Version, Path</code></pre></div><h2 id="retry-in-the-signed-in-windows-session">Retry in the signed-in Windows session</h2><p>Open PowerShell as the Windows user who will sign in to Exchange Online. Run the connection interactively and compare the result with the original host.</p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Connect-ExchangeOnline</span></code></pre></div><h2 id="when-a-temporary-workaround-is-appropriate">When a temporary workaround is appropriate</h2><p>On a module version that supports DisableWAM, Microsoft documents the switch as a temporary diagnostic workaround. Check the installed command before using it. Version 3.7.1 predates the switch.</p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell">(<span class="t-cmd">Get-Command</span> <span class="t-cmd">Connect-ExchangeOnline</span>).Parameters.ContainsKey(<span class="t-str">"DisableWAM"</span>)</code></pre></div><p>If sign-in succeeds only with the workaround, record the host, module version and error, then follow Microsoft’s WAM troubleshooting guidance. Test normal sign-in again after resolving the cause.</p><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/troubleshoot/exchange/administration/wam-integration-issues" rel="noopener" target="_blank">Resolve Issues in Exchange Online PowerShell Module after WAM Integration - Exchange</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/connect-exchangeonline" rel="noopener" target="_blank">Connect-ExchangeOnline parameters</a></li></ul></section></div></div>
+    <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
+      <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
+      <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>
+    <nav class="pager" aria-label="More articles"><a href="/blog/address-book-policies-segment-global-address-list/"><small>Previous article</small>Segmenting the Global Address List in Multi-Domain Office 365 Tenants with Address Book Policies</a><a class="next" href="/blog/exchange-hybrid-migration-403-forbidden/"><small>Next article</small>Troubleshooting the &quot;403 Forbidden&quot; Error During Exchange Hybrid Mailbox Migrations</a></nav>
+  </div>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#identify-the-sign-in-context">Identify the sign-in context</a></li><li><a href="#retry-in-the-signed-in-windows-session">Retry in the signed-in Windows session</a></li><li><a href="#when-a-temporary-workaround-is-appropriate">When a temporary workaround is appropriate</a></li><li><a href="#references">References</a></li></ol></aside>
+</div>
+</article>
+<section class="band related"><div class="wrap"><h2 class="section" style="font-size:30px">Related articles</h2><div class="cards"><a class="post-card" href="/blog/hybrid-exchange-primary-address-stuck-on-onmicrosoft/"><span class="chip c-teal">Entra ID and Intune</span><h3>Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange</h3><p>Stuck with alias@domain.onmicrosoft.com as a synced user&#x27;s primary address? Here&#x27;s how to fix it.</p><span class="more">Read article</span></a><a class="post-card" href="/blog/primary-and-archive-mailbox-statistics/"><span class="chip c-teal">Exchange Online</span><h3>Unveiling Primary Mailbox Statistics</h3><p>A mailbox storage report should tell you which mailboxes are largest and how many items they contain. Check primary and archive usage separately before…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/manage-distribution-list-members-in-owa/"><span class="chip c-teal">Exchange Online</span><h3>Manage DL Members in OWA Without Allowing DL Creation – A Practical Solution</h3><p>A group owner needs to update membership in Outlook on the web. Granting the ability to create other groups would give the owner more access than the task…</p><span class="more">Read article</span></a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">© 2026 Md Sajid Hossain · Hossain Labs</p>
+    <nav aria-label="Footer">
+      <a href="/blog/">Blog</a><a href="/feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a>
+      <a href="https://www.upwork.com/freelancers/~01c3644f461703dbb0" rel="noopener">Upwork</a>
+      <a href="mailto:sajidhossain171007@outlook.com">Email</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

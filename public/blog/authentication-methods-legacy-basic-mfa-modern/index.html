@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Comprehensive Guide to Authentication Methods: Legacy, Basic, MFA, and Modern Authentication | Hossain Labs</title>
+<meta name="description" content="When an email client asks for a password, that prompt alone tells you little about how it signs in. Identify the protocol and authentication method…">
+<link rel="canonical" href="https://hossainlabs.pages.dev/blog/authentication-methods-legacy-basic-mfa-modern/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hossain Labs">
+<meta property="og:title" content="A Comprehensive Guide to Authentication Methods: Legacy, Basic, MFA, and Modern Authentication | Hossain Labs">
+<meta property="og:description" content="When an email client asks for a password, that prompt alone tells you little about how it signs in. Identify the protocol and authentication method…">
+<meta property="og:url" content="https://hossainlabs.pages.dev/blog/authentication-methods-legacy-basic-mfa-modern/">
+<meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1c2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2026-11-20T09:07:31.178000+06:00"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A Comprehensive Guide to Authentication Methods: Legacy, Basic, MFA, and Modern Authentication", "description": "When an email client asks for a password, that prompt alone tells you little about how it signs in. Identify the protocol and authentication method\u2026", "datePublished": "2026-11-20T09:07:31.178000+06:00", "dateModified": "2026-12-01T03:17:11.507000+06:00", "author": {"@type": "Person", "name": "Md Sajid Hossain", "url": "https://hossainlabs.pages.dev/"}, "publisher": {"@type": "Person", "name": "Md Sajid Hossain"}, "mainEntityOfPage": "https://hossainlabs.pages.dev/blog/authentication-methods-legacy-basic-mfa-modern/", "keywords": "Security & Compliance, Entra ID & Intune", "image": "https://hossainlabs.pages.dev/assets/og.png"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#0b7a75"/><path d="M9 8v14M21 8v14M9 15h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4.5h6.5v6.5z" fill="#d6345b"/></svg><span>Hossain Labs</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#expertise">Expertise</a><a href="/#services">Services</a><a href="/#experience">Experience</a><a href="/blog/" aria-current=page>Blog</a><a class="cta" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="article-head"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="/topics/security-compliance/">Security and compliance</a></p>
+  <div class="chips"><a href="/topics/security-compliance/">Security and compliance</a><a href="/topics/entra-id-intune/">Entra ID and Intune</a></div>
+  <h1>A Comprehensive Guide to Authentication Methods: Legacy, Basic, MFA, and Modern Authentication</h1>
+  <div class="meta"><span>By Md Sajid Hossain</span><span>20 November 2026</span><span>2 min read</span></div>
+</div></header>
+<div class="wrap layout">
+  <div>
+    <div class="prose"><div><p>When an email client asks for a password, that prompt alone tells you little about how it signs in. Identify the protocol and authentication method separately before you troubleshoot MFA.</p><h2 id="legacy-authentication">
+      Legacy Authentication
+    </h2>
+<p>Legacy sign-in methods can depend on a username and password. The protocol name alone does not identify the sign-in method. The following are examples of client protocols or interfaces:</p><ul><li><strong>POP</strong> (Post Office Protocol)</li><li><strong>IMAP</strong> (Internet Message Access Protocol)</li><li><strong>SMTP</strong> (Simple Mail Transfer Protocol)</li><li><strong>MAPI</strong> (Messaging Application Programming Interface)</li></ul>
+<p>Exchange Online supports OAuth for IMAP, POP and SMTP. Check the client configuration and sign-in evidence before classifying a connection as legacy.</p><h2 id="basic-authentication">
+      Basic Authentication
+    </h2>
+<p>
+      Basic Authentication is a simple authentication scheme built into the HTTP protocol. It involves sending the username and password encoded as a base64 string. It's not secure on its own because the credentials can be easily decoded if intercepted. This method does not support advanced security features like MFA (Multi-Factor Authentication).
+    </p>
+<h2 id="multi-factor-authentication-mfa">
+      Multi-Factor Authentication (MFA)
+    </h2>
+<p>
+      Multi-Factor Authentication adds an additional layer of security by requiring users to provide two or more verification methods. These methods include:
+    </p>
+<ul><li><strong>Something you know</strong> (password or PIN)</li><li><strong>Something you have</strong> (a security token, smartphone, or smart card)</li><li><strong>Something you are</strong> (fingerprint, retinal scan, or other biometric data)</li></ul>
+<p>
+      MFA significantly reduces the risk of unauthorized access, as an attacker would need more than just a stolen password.
+    </p>
+<h2 id="modern-authentication">
+      Modern Authentication
+    </h2>
+<p>
+      Modern Authentication is a term for a set of identity management protocols that provide more secure user authentication and authorization. It often refers to:
+    </p>
+<ul><li><strong>OAuth 2.0</strong>: An authorization framework that allows third-party applications to obtain limited access to a user’s account.</li><li><strong>OpenID Connect</strong>: An identity layer on top of OAuth 2.0, used for user authentication.</li></ul>
+<p>
+      Modern Authentication supports MFA, Conditional Access policies, and other advanced security features, making it the recommended authentication method for Microsoft 365 services. It improves security and enhances user experience by enabling single sign-on (SSO) and seamless access to resources.
+    </p>
+<h2 id="key-benefits-of-modern-authentication-in-microsoft-365">
+      Key Benefits of Modern Authentication in Microsoft 365
+    </h2>
+<ul><li><strong>Enhanced Security</strong>: Support for MFA and Conditional Access policies.</li><li><strong>User Experience</strong>: Single sign-on (SSO) capabilities provide seamless access to resources.</li><li><strong>Compliance</strong>: Helps organizations meet regulatory requirements by implementing strong authentication methods.</li><li><strong>Flexibility</strong>: Supports various authentication methods and integrates with other identity providers.</li></ul>
+<h2 id="comparison">
+      Comparison
+    </h2>
+<figure>
+<img alt="Article content" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVnjf1TvAKKHDzWWd2CqChv3d6KoxiPvlyCpMfEx0hLehJxFyEEU7HNSJ_GWVqKSiGj5yAnwVkFb7kENBybSE7HDM12bD3cHSYX7Y0z5Ma-oSLF28mxoXkLqRc8jzqlxRxmMOu2lYaFWC6nQ6i5kxcDFQ1cnLjf_z3Y3rZwmTbXa_LR3SX99Kp3GGeq0oD/s1600/image.png"/>
+</figure>
+<h2 id="transitioning-to-modern-authentication-in-microsoft-365">
+      Transitioning to Modern Authentication in Microsoft 365
+    </h2>
+<p>
+      Microsoft encourages organizations to disable legacy and basic authentication and transition to modern authentication methods. This transition involves:
+    </p>
+<ol><li><strong>Enabling Modern Authentication</strong>: In the Microsoft 365 admin center or using PowerShell.</li><li><strong>Configuring MFA</strong>: Setting up MFA for users in the Microsoft Entra admin center.</li><li><strong>Implementing Conditional Access</strong>: Creating policies to enforce specific authentication requirements based on user and device conditions.</li><li><strong>Educating Users</strong>: Informing users about the changes and how to use new authentication methods.</li></ol>
+<ul><li><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/set-up-multi-factor-authentication?view=o365-worldwide" rel="noopener" target="_blank">Set up multifactor authentication for Microsoft 365</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/block-legacy-authentication" rel="noopener" target="_blank">Block legacy authentication with Microsoft Entra Conditional Access</a></li><li><a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online" rel="noopener" target="_blank">Deprecation of Basic authentication in Exchange Online</a></li><li><a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/enable-or-disable-modern-authentication-in-exchange-online" rel="noopener" target="_blank">Enable or disable modern authentication for Outlook in Exchange Online</a></li></ul>
+<section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/azure/active-directory/authentication/concept-mfa-howitworks" rel="noopener" target="_blank">Microsoft Entra multifactor authentication overview - Microsoft Entra ID</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/set-up-multi-factor-authentication" rel="noopener" target="_blank">Set up multifactor authentication for Microsoft 365</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/block-legacy-authentication" rel="noopener" target="_blank">Block legacy authentication with Microsoft Entra Conditional Access</a></li><li><a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online" rel="noopener" target="_blank">Deprecation of Basic authentication in Exchange Online</a></li><li><a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/enable-or-disable-modern-authentication-in-exchange-online" rel="noopener" target="_blank">Enable or disable modern authentication for Outlook in Exchange Online</a></li><li><a href="https://learn.microsoft.com/en-us/exchange/client-developer/legacy-protocols/how-to-authenticate-an-imap-pop-smtp-application-by-using-oauth" rel="noopener" target="_blank">OAuth for IMAP, POP and SMTP</a></li></ul></section></div></div>
+    <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
+      <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
+      <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>
+    <nav class="pager" aria-label="More articles"><a href="/blog/accepted-domains-exchange-server-and-online/"><small>Previous article</small>Decoding Accepted Domains in Exchange Server &amp; Exchange Online</a><a class="next" href="/blog/customer-data-in-ai-prompts/"><small>Next article</small>How Much Customer Data Are You Sharing When You Ask AI to Rewrite an Email?</a></nav>
+  </div>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#legacy-authentication">Legacy Authentication</a></li><li><a href="#basic-authentication">Basic Authentication</a></li><li><a href="#multi-factor-authentication-mfa">Multi-Factor Authentication (MFA)</a></li><li><a href="#modern-authentication">Modern Authentication</a></li><li><a href="#key-benefits-of-modern-authentication-in-microsoft-365">Key Benefits of Modern Authentication in Microsoft 365</a></li><li><a href="#comparison">Comparison</a></li><li><a href="#transitioning-to-modern-authentication-in-microsoft-365">Transitioning to Modern Authentication in Microsoft 365</a></li><li><a href="#references">References</a></li></ol></aside>
+</div>
+</article>
+<section class="band related"><div class="wrap"><h2 class="section" style="font-size:30px">Related articles</h2><div class="cards"><a class="post-card" href="/blog/hybrid-exchange-primary-address-stuck-on-onmicrosoft/"><span class="chip c-teal">Entra ID and Intune</span><h3>Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange</h3><p>Stuck with alias@domain.onmicrosoft.com as a synced user&#x27;s primary address? Here&#x27;s how to fix it.</p><span class="more">Read article</span></a><a class="post-card" href="/blog/md-102-study-guide-intune-entra-id/"><span class="chip c-teal">Entra ID and Intune</span><h3>MD-102 Study Guide: 25 Scenario-Based Questions on Microsoft Intune and Entra ID</h3><p>Managing endpoints is more than enrolling devices and deploying applications. It also means understanding device identity, access control, security…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/microsoft-purview-data-protection-guide/"><span class="chip c-teal">Copilot and AI</span><h3>What Is Data Protection? A Practical Guide to Microsoft Purview in the Age of AI</h3><p>Alice hears two colleagues mention Project Obsidian. Curious, she asks Microsoft 365 Copilot what the project is about. The answer includes a summary and…</p><span class="more">Read article</span></a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">© 2026 Md Sajid Hossain · Hossain Labs</p>
+    <nav aria-label="Footer">
+      <a href="/blog/">Blog</a><a href="/feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a>
+      <a href="https://www.upwork.com/freelancers/~01c3644f461703dbb0" rel="noopener">Upwork</a>
+      <a href="mailto:sajidhossain171007@outlook.com">Email</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

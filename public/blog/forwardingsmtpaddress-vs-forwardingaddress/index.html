@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding Email Forwarding in Exchange &amp; Microsoft 365: ForwardingSmtpAddress vs. ForwardingAddress | Hossain Labs</title>
+<meta name="description" content="A mailbox appears to have forwarding configured, but which address is Exchange using? Inspect both forwarding properties before changing either one.">
+<link rel="canonical" href="https://hossainlabs.pages.dev/blog/forwardingsmtpaddress-vs-forwardingaddress/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hossain Labs">
+<meta property="og:title" content="Understanding Email Forwarding in Exchange &amp; Microsoft 365: ForwardingSmtpAddress vs. ForwardingAddress | Hossain Labs">
+<meta property="og:description" content="A mailbox appears to have forwarding configured, but which address is Exchange using? Inspect both forwarding properties before changing either one.">
+<meta property="og:url" content="https://hossainlabs.pages.dev/blog/forwardingsmtpaddress-vs-forwardingaddress/">
+<meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1c2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2025-04-29T14:36:00.002000+06:00"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Understanding Email Forwarding in Exchange & Microsoft 365: ForwardingSmtpAddress vs. ForwardingAddress", "description": "A mailbox appears to have forwarding configured, but which address is Exchange using? Inspect both forwarding properties before changing either one.", "datePublished": "2025-04-29T14:36:00.002000+06:00", "dateModified": "2026-12-01T03:19:42.087000+06:00", "author": {"@type": "Person", "name": "Md Sajid Hossain", "url": "https://hossainlabs.pages.dev/"}, "publisher": {"@type": "Person", "name": "Md Sajid Hossain"}, "mainEntityOfPage": "https://hossainlabs.pages.dev/blog/forwardingsmtpaddress-vs-forwardingaddress/", "keywords": "Exchange Online, Outlook", "image": "https://hossainlabs.pages.dev/assets/og.png"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#0b7a75"/><path d="M9 8v14M21 8v14M9 15h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4.5h6.5v6.5z" fill="#d6345b"/></svg><span>Hossain Labs</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#expertise">Expertise</a><a href="/#services">Services</a><a href="/#experience">Experience</a><a href="/blog/" aria-current=page>Blog</a><a class="cta" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="article-head"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="/topics/exchange-online/">Exchange Online</a></p>
+  <div class="chips"><a href="/topics/exchange-online/">Exchange Online</a><a href="/topics/outlook/">Outlook</a></div>
+  <h1>Understanding Email Forwarding in Exchange &amp; Microsoft 365: ForwardingSmtpAddress vs. ForwardingAddress</h1>
+  <div class="meta"><span>By Md Sajid Hossain</span><span>29 April 2025</span><span>Updated 1 December 2026</span><span>3 min read</span></div>
+</div></header>
+<div class="wrap layout solo">
+  <div>
+    <div class="prose"><div><p>A mailbox appears to have forwarding configured, but which address is Exchange using? Inspect both forwarding properties before changing either one.</p><h3 id="understanding-the-core-parameters">Understanding the Core Parameters</h3><p><strong>1. ForwardingSmtpAddress: Directing Emails Externally</strong></p><p>The <code style="background-color:#eeeeee">ForwardingSmtpAddress</code> parameter is your go-to for sending emails to recipients <em>outside</em> your organization. Think of personal email accounts like Gmail, Yahoo, or any other external domain. Since these are external addresses, they don't require the same internal validation as recipients within your own network.</p><ul>
+<li><strong>Use Case:</strong> Imagine a contractor, Jane, who needs all emails sent to her company address to automatically land in her personal Gmail inbox (<code style="background-color:#eeeeee">jane.doe@gmail.com</code>). Setting her mailbox's <code style="background-color:#eeeeee">ForwardingSmtpAddress</code> to this external address achieves this seamlessly.</li>
+</ul><p><strong>2. ForwardingAddress: Keeping Email Redirection Internal</strong></p><p>In contrast, the <code style="background-color:#eeeeee">ForwardingAddress</code> parameter is strictly for forwarding emails to recipients <em>within</em> your organization. These internal recipients are validated and can be identified using various internal identifiers like their alias, distinguished name, or GUID.</p><ul>
+<li><strong>Use Case:</strong> Consider a scenario where Mark is leaving the company, but his manager, Sarah, needs to monitor his incoming mail. You would configure Mark's mailbox with the <code style="background-color:#eeeeee">ForwardingAddress</code> set to Sarah's internal mailbox (<code style="background-color:#eeeeee">sarah@company.com</code>).</li>
+</ul><h3 id="controlling-delivery-behavior-delivertomailboxandforward">Controlling Delivery Behavior: DeliverToMailboxAndForward</h3><p>The <code style="background-color:#eeeeee">DeliverToMailboxAndForward</code> parameter offers crucial control over whether the original mailbox retains a copy of the forwarded email.</p><ul>
+<li>
+<p>Setting <code style="background-color:#eeeeee">DeliverToMailboxAndForward</code> to <code style="background-color:#eeeeee">$true</code> means the email is delivered to the original recipient's mailbox <em>and</em> forwarded to the specified forwarding address.</p>
+</li>
+<li>
+<p>Setting it to <code style="background-color:#eeeeee">$false</code> means the email is <em>only</em> forwarded to the designated address and does not appear in the original recipient's inbox.</p>
+</li>
+<li>
+<p><strong>Use Case Example:</strong> If Mark's mailbox is set to forward emails to Sarah, and <code style="background-color:#eeeeee">DeliverToMailboxAndForward</code> is <code style="background-color:#eeeeee">$true</code>, emails will appear in both Mark's inbox and Sarah's. If it's <code style="background-color:#eeeeee">$false</code>, only Sarah will receive the emails.</p>
+</li>
+</ul><h3 id="the-precedence-rule-internal-over-external">The Precedence Rule: Internal Over External</h3><p>A critical behavior to understand is that when both <code style="background-color:#eeeeee">ForwardingSmtpAddress</code> and <code style="background-color:#eeeeee">ForwardingAddress</code> are configured on a mailbox, <code style="background-color:#eeeeee">ForwardingAddress</code> takes precedence. The system prioritizes internal forwarding over external forwarding.</p><ul>
+<li><strong>Scenario:</strong> If Jane's mailbox is configured with both her external Gmail address (<code style="background-color:#eeeeee">ForwardingSmtpAddress</code>) and Sarah's internal address (<code style="background-color:#eeeeee">ForwardingAddress</code>), any email sent to Jane's mailbox will <em>only</em> be forwarded to Sarah. The external forwarding to Gmail will be ignored.</li>
+</ul><h3 id="configuring-email-forwarding">Configuring Email Forwarding</h3><p>You have several methods for configuring email forwarding in Exchange and Microsoft 365:</p><ul>
+<li><strong>Outlook on the Web (OWA):</strong> Typically used for setting <code style="background-color:#eeeeee">ForwardingSmtpAddress</code> for individual users. You can usually find this under <strong>Settings</strong> &gt; <strong>Mail</strong> &gt; <strong>Forwarding</strong>.</li>
+<li><strong>Exchange Admin Center (EAC):</strong> Provides granular control. Within a mailbox's properties under the Email Forwarding tab, you can configure both <code style="background-color:#eeeeee">ForwardingAddress</code> (for internal) and <code style="background-color:#eeeeee">ForwardingSmtpAddress</code> (for external).</li>
+<li><strong>Microsoft 365 Admin Center:</strong> When setting up email forwarding through the user interface here, it generally configures the <code style="background-color:#eeeeee">ForwardingSmtpAddress</code>.</li>
+</ul><h3 id="why-this-distinction-matters">Why This Distinction Matters</h3><p>A solid understanding of these parameters is vital for efficient administration and troubleshooting:</p><ul>
+<li><strong>Transport Rules Interaction:</strong> Be aware that when <code style="background-color:#eeeeee">ForwardingSmtpAddress</code> is set via EAC, certain transport rules might not process messages as expected. For instance, rules based on the <code style="background-color:#eeeeee">X-MS-Exchange-ForwardingLoop</code> header might fail because this header is often added <em>after</em> transport rules have evaluated the message.</li>
+<li><strong>Tenant Migration Scenarios:</strong> During a tenant-to-tenant migration, leveraging <code style="background-color:#eeeeee">ForwardingSmtpAddress</code> with the <code style="background-color:#eeeeee">Set-Mailbox</code> PowerShell cmdlet on the old mailbox can ensure a copy of incoming mail continues to be delivered to the new mailbox during the transition period.</li>
+<li><strong>Remote Domain Settings:</strong> The functionality of <code style="background-color:#eeeeee">ForwardingSmtpAddress</code> is subject to the <code style="background-color:#eeeeee">AutoForwardEnabled</code> setting configured on the relevant Remote Domain. If auto-forwarding is disabled for a remote domain, external forwarding to that domain via <code style="background-color:#eeeeee">ForwardingSmtpAddress</code> will not work.</li>
+</ul><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-user-mailboxes/configure-email-forwarding" rel="noopener" target="_blank">Configure email forwarding for a mailbox in Exchange Online</a></li></ul></section></div></div>
+    <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
+      <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
+      <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>
+    <nav class="pager" aria-label="More articles"><a href="/blog/add-shared-mailbox-as-additional-account-outlook/"><small>Previous article</small>Unlock Enhanced Shared Mailbox Functionality by Adding it as an Additional Account in Outlook</a><a class="next" href="/blog/company-holiday-calendar-exchange-online/"><small>Next article</small>Setting Up a Company Holiday Calendar: A Step-by-Step Guide</a></nav>
+  </div>
+  
+</div>
+</article>
+<section class="band related"><div class="wrap"><h2 class="section" style="font-size:30px">Related articles</h2><div class="cards"><a class="post-card" href="/blog/outlook-mapiinitialize-failed-0x80004005/"><span class="chip c-teal">Exchange Online</span><h3>Fixing “MAPIInitialize failed 0x80004005” with Outlook (Click‑to‑Run) on Windows 11 — What worked for us</h3><p>In this case, an application calling Outlook’s MAPI interface returned 0x80004005. Windows also reported that there was no default mail client. Here’s how…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/missing-meeting-updates-calendar-processing/"><span class="chip c-teal">Exchange Online</span><h3>When Meeting Updates Quietly Disappear: A Deep Dive into Exchange Online Calendar Processing</h3><p>An attendee reported that updates to a recurring meeting went straight to Deleted Items. The first question was whether the calendar itself had changed…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/manage-distribution-list-members-in-owa/"><span class="chip c-teal">Exchange Online</span><h3>Manage DL Members in OWA Without Allowing DL Creation – A Practical Solution</h3><p>A group owner needs to update membership in Outlook on the web. Granting the ability to create other groups would give the owner more access than the task…</p><span class="more">Read article</span></a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">© 2026 Md Sajid Hossain · Hossain Labs</p>
+    <nav aria-label="Footer">
+      <a href="/blog/">Blog</a><a href="/feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a>
+      <a href="https://www.upwork.com/freelancers/~01c3644f461703dbb0" rel="noopener">Upwork</a>
+      <a href="mailto:sajidhossain171007@outlook.com">Email</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrade Your Distribution Lists to Microsoft 365 Groups | Hossain Labs</title>
+<meta name="description" content="Start with the group’s current purpose and eligibility. After the upgrade, check membership and mail delivery so the people who rely on the address can…">
+<link rel="canonical" href="https://hossainlabs.pages.dev/blog/upgrade-distribution-lists-to-microsoft-365-groups/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hossain Labs">
+<meta property="og:title" content="Upgrade Your Distribution Lists to Microsoft 365 Groups | Hossain Labs">
+<meta property="og:description" content="Start with the group’s current purpose and eligibility. After the upgrade, check membership and mail delivery so the people who rely on the address can…">
+<meta property="og:url" content="https://hossainlabs.pages.dev/blog/upgrade-distribution-lists-to-microsoft-365-groups/">
+<meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1c2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2025-04-28T14:26:00+06:00"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Upgrade Your Distribution Lists to Microsoft 365 Groups", "description": "Start with the group\u2019s current purpose and eligibility. After the upgrade, check membership and mail delivery so the people who rely on the address can\u2026", "datePublished": "2025-04-28T14:26:00+06:00", "dateModified": "2026-12-01T03:20:59.499000+06:00", "author": {"@type": "Person", "name": "Md Sajid Hossain", "url": "https://hossainlabs.pages.dev/"}, "publisher": {"@type": "Person", "name": "Md Sajid Hossain"}, "mainEntityOfPage": "https://hossainlabs.pages.dev/blog/upgrade-distribution-lists-to-microsoft-365-groups/", "keywords": "Exchange Online, PowerShell", "image": "https://hossainlabs.pages.dev/assets/og.png"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#0b7a75"/><path d="M9 8v14M21 8v14M9 15h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4.5h6.5v6.5z" fill="#d6345b"/></svg><span>Hossain Labs</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#expertise">Expertise</a><a href="/#services">Services</a><a href="/#experience">Experience</a><a href="/blog/" aria-current=page>Blog</a><a class="cta" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="article-head"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="/topics/exchange-online/">Exchange Online</a></p>
+  <div class="chips"><a href="/topics/exchange-online/">Exchange Online</a><a href="/topics/powershell/">PowerShell</a></div>
+  <h1>Upgrade Your Distribution Lists to Microsoft 365 Groups</h1>
+  <div class="meta"><span>By Md Sajid Hossain</span><span>28 April 2025</span><span>Updated 1 December 2026</span><span>2 min read</span></div>
+</div></header>
+<div class="wrap layout solo">
+  <div>
+    <div class="prose"><div><p>Start with the group’s current purpose and eligibility. After the upgrade, check membership and mail delivery so the people who rely on the address can still use it.</p><h3 id="the-upgrade-process" style="text-align:left"><strong>The
+Upgrade Process</strong></h3><p>Tenant
+admins can upgrade DLs to Microsoft 365 Groups, but only if the DL meets
+certain criteria. Here’s how the process works:</p><ol style="text-align:left"><li><strong>Select the DL</strong>: Admins choose the DL they want
+     to upgrade in the Exchange admin center (EAC).</li><li><strong>Send Upgrade Request</strong>: Admins send an upgrade request
+     to the DL owners.</li><li><strong>Owner Decision</strong>: DL owners decide whether to
+     approve the upgrade.</li><li><strong>Complete the Upgrade</strong>: If approved, the DL is
+     converted to a Microsoft 365 Group, including all members and email
+     addresses.</li></ol><p><strong><em>Note</em></strong><em>: Only admins can start the upgrade
+process; DL owners cannot do it directly.</em></p><h3 id="finding-eligible-dls" style="text-align:left"><strong>Finding
+Eligible DLs</strong></h3><p>Use the <a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-eligibledistributiongroupformigration?view=exchange-ps" rel="noopener" target="_blank"><strong>Get-EligibleDistributionGroupForMigration</strong></a> cmdlet to
+find DLs that can be upgraded.</p><p>Get-EligibleDistributionGroupForMigration -ResultSize unlimited</p><p>This command
+lists all DLs that are eligible for upgrade.</p><h3 id="upgrading-the-dl" style="text-align:left"><strong>Upgrading
+the DL</strong></h3><p>Once you
+know which DLs are eligible, use the <a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/upgrade-distributiongroup?view=exchange-ps" rel="noopener" target="_blank"><strong>Upgrade-DistributionGroup</strong></a> cmdlet to upgrade them.</p><p><strong><em>Important</em></strong><em>: Before using this cmdlet, make sure
+there are no email address policies with the IncludeUnifiedGroupRecipients
+parameter. Remove and recreate these policies after the upgrade.</em></p><p>Upgrade-DistributionGroup -DlIdentities user@example.com</p><p>This command
+upgrades the specified DL to a Microsoft 365 Group.</p><h3 id="conditions-that-prevent-upgrade" style="text-align:left"><strong>Conditions
+That Prevent Upgrade</strong></h3><p>Some <a href="https://learn.microsoft.com/en-us/exchange/troubleshoot/groups-and-distribution-lists/cannot-upgrade-distribution-lists-to-office-365-groups#cause" rel="noopener" target="_blank"><strong>conditions</strong></a> can prevent a DL from being upgraded.
+These include:</p><ul style="text-align:left"><li>The DL is nested (part of
+     another group or has child groups).</li><li>The DL is managed on-premises.</li><li>The DL has more than 100 owners.</li><li>The DL has only members and no
+     owner.</li><li>The DL has members whose
+     RecipientTypeDetails value isn’t <em>UserMailbox</em>, <em>SharedMailbox</em>,
+     <em>TeamMailbox</em>, or <em>MailUser</em>.</li><li>The DL is a forwarding address
+     for a shared mailbox.</li><li>The DL is part of a sender
+     restriction in another DL.</li><li>The DL’s alias contains special
+     characters.</li><li>The DL is a mail-enabled
+     security group.</li><li>The DL is a dynamic distribution
+     group.</li><li>The DL was converted to a room
+     list.</li></ul><ul type="disc">
+</ul><p>These issues
+must be resolved before the DL can be upgraded.</p><h3 id="troubleshooting-upgrade-failures" style="text-align:left"><strong>Troubleshooting
+Upgrade Failures</strong></h3><p>If a DL
+fails to upgrade and no feedback is provided, use the PowerShell script <a href="https://microsoft.github.io/CSS-Exchange/M365/DLT365Groupsupgrade/" rel="noopener" target="_blank"><strong>DLT365Groupsupgrade</strong></a>. This script checks for any
+issues that might block the upgrade. By following the modifications suggested
+by the script, you should be able to successfully migrate.</p><ul type="disc">
+</ul><ul style="background-image:none;border-color:rgba(0, 0, 0, 0.9);border-style:none;border-width:0px;color:rgba(0, 0, 0, 0.9);font-size:16px;margin:0px;padding:0px"></ul><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-distribution-groups/upgrade-distribution-lists" rel="noopener" target="_blank">Upgrade Distribution Lists to Microsoft 365 Groups</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-eligibledistributiongroupformigration?view=exchange-ps" rel="noopener" target="_blank">Get-EligibleDistributionGroupForMigration</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/upgrade-distributiongroup?view=exchange-ps" rel="noopener" target="_blank">Upgrade-DistributionGroup</a></li><li><a href="https://learn.microsoft.com/en-us/exchange/troubleshoot/groups-and-distribution-lists/cannot-upgrade-distribution-lists-to-office-365-groups" rel="noopener" target="_blank">conditions</a></li></ul></section></div></div>
+    <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
+      <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
+      <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>
+    <nav class="pager" aria-label="More articles"><a class="next" href="/blog/recover-deleted-email-exchange-online-powershell/"><small>Next article</small>Recovering Deleted Email Messages in Exchange Online Using PowerShell</a></nav>
+  </div>
+  
+</div>
+</article>
+<section class="band related"><div class="wrap"><h2 class="section" style="font-size:30px">Related articles</h2><div class="cards"><a class="post-card" href="/blog/hybrid-exchange-primary-address-stuck-on-onmicrosoft/"><span class="chip c-teal">Entra ID and Intune</span><h3>Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange</h3><p>Stuck with alias@domain.onmicrosoft.com as a synced user&#x27;s primary address? Here&#x27;s how to fix it.</p><span class="more">Read article</span></a><a class="post-card" href="/blog/primary-and-archive-mailbox-statistics/"><span class="chip c-teal">Exchange Online</span><h3>Unveiling Primary Mailbox Statistics</h3><p>A mailbox storage report should tell you which mailboxes are largest and how many items they contain. Check primary and archive usage separately before…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/manage-distribution-list-members-in-owa/"><span class="chip c-teal">Exchange Online</span><h3>Manage DL Members in OWA Without Allowing DL Creation – A Practical Solution</h3><p>A group owner needs to update membership in Outlook on the web. Granting the ability to create other groups would give the owner more access than the task…</p><span class="more">Read article</span></a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">© 2026 Md Sajid Hossain · Hossain Labs</p>
+    <nav aria-label="Footer">
+      <a href="/blog/">Blog</a><a href="/feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a>
+      <a href="https://www.upwork.com/freelancers/~01c3644f461703dbb0" rel="noopener">Upwork</a>
+      <a href="mailto:sajidhossain171007@outlook.com">Email</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting the &quot;403 Forbidden&quot; Error During Exchange Hybrid Mailbox Migrations | Hossain Labs</title>
+<meta name="description" content="A mailbox move fails with HTTP 403. Capture the migration endpoint and the exact error first. That gives you a starting point for checking where the…">
+<link rel="canonical" href="https://hossainlabs.pages.dev/blog/exchange-hybrid-migration-403-forbidden/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hossain Labs">
+<meta property="og:title" content="Troubleshooting the &quot;403 Forbidden&quot; Error During Exchange Hybrid Mailbox Migrations | Hossain Labs">
+<meta property="og:description" content="A mailbox move fails with HTTP 403. Capture the migration endpoint and the exact error first. That gives you a starting point for checking where the…">
+<meta property="og:url" content="https://hossainlabs.pages.dev/blog/exchange-hybrid-migration-403-forbidden/">
+<meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1c2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2025-04-29T18:35:00.004000+06:00"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Troubleshooting the \"403 Forbidden\" Error During Exchange Hybrid Mailbox Migrations", "description": "A mailbox move fails with HTTP 403. Capture the migration endpoint and the exact error first. That gives you a starting point for checking where the\u2026", "datePublished": "2025-04-29T18:35:00.004000+06:00", "dateModified": "2026-12-01T03:19:00.373000+06:00", "author": {"@type": "Person", "name": "Md Sajid Hossain", "url": "https://hossainlabs.pages.dev/"}, "publisher": {"@type": "Person", "name": "Md Sajid Hossain"}, "mainEntityOfPage": "https://hossainlabs.pages.dev/blog/exchange-hybrid-migration-403-forbidden/", "keywords": "Exchange Online", "image": "https://hossainlabs.pages.dev/assets/og.png"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#0b7a75"/><path d="M9 8v14M21 8v14M9 15h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4.5h6.5v6.5z" fill="#d6345b"/></svg><span>Hossain Labs</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#expertise">Expertise</a><a href="/#services">Services</a><a href="/#experience">Experience</a><a href="/blog/" aria-current=page>Blog</a><a class="cta" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="article-head"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="/topics/exchange-online/">Exchange Online</a></p>
+  <div class="chips"><a href="/topics/exchange-online/">Exchange Online</a></div>
+  <h1>Troubleshooting the &quot;403 Forbidden&quot; Error During Exchange Hybrid Mailbox Migrations</h1>
+  <div class="meta"><span>By Md Sajid Hossain</span><span>29 April 2025</span><span>Updated 1 December 2026</span><span>1 min read</span></div>
+</div></header>
+<div class="wrap layout">
+  <div>
+    <div class="prose"><div><p>A mailbox move fails with HTTP 403. Capture the migration endpoint and the exact error first. That gives you a starting point for checking where the request was denied.</p><h2 id="identify-which-endpoint-returned-the-error">Identify which endpoint returned the error</h2><p>Collect the remote-move error, the migration endpoint name and the external hostname. A 403 points to a refused request. It does not establish that the MRS Proxy is disabled.</p><h2 id="check-the-on-premises-configuration">Check the on-premises configuration</h2><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Get-WebServicesVirtualDirectory</span> |
+    <span class="t-cmd">Select-Object</span> Identity, ExternalUrl, MRSProxyEnabled</code></pre></div><p>Compare the virtual directories on the servers serving the migration endpoint. If MRS Proxy is disabled where remote moves require it, schedule the configuration change for the correct virtual directory. Avoid cycling a working endpoint as a general test.</p><h2 id="verify-from-exchange-online">Verify from Exchange Online</h2><p>Test the configured migration endpoint and capture the detailed result before retrying the move.</p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Test-MigrationServerAvailability</span> <span class="t-param">-Endpoint</span> <span class="t-str">"Hybrid Migration Endpoint"</span></code></pre></div><p>Use the actual endpoint name. If the check still fails, review the authentication method and how the EWS endpoint is published. A local configuration change alone does not verify that Exchange Online can reach it.</p><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment/create-migration-endpoint" rel="noopener" target="_blank">Creation of migration endpoints using different methods</a></li></ul></section></div></div>
+    <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
+      <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
+      <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>
+    <nav class="pager" aria-label="More articles"><a href="/blog/exchange-online-management-3-7-1-authentication-error/"><small>Previous article</small>Exchange Online Management v3.7.1 Authentication Error</a><a class="next" href="/blog/powershell-basics-microsoft-365-getting-started/"><small>Next article</small>PowerShell Basics for Office 365 Administration (Episode 1)</a></nav>
+  </div>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#identify-which-endpoint-returned-the-error">Identify which endpoint returned the error</a></li><li><a href="#check-the-on-premises-configuration">Check the on-premises configuration</a></li><li><a href="#verify-from-exchange-online">Verify from Exchange Online</a></li><li><a href="#references">References</a></li></ol></aside>
+</div>
+</article>
+<section class="band related"><div class="wrap"><h2 class="section" style="font-size:30px">Related articles</h2><div class="cards"><a class="post-card" href="/blog/hybrid-exchange-primary-address-stuck-on-onmicrosoft/"><span class="chip c-teal">Entra ID and Intune</span><h3>Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange</h3><p>Stuck with alias@domain.onmicrosoft.com as a synced user&#x27;s primary address? Here&#x27;s how to fix it.</p><span class="more">Read article</span></a><a class="post-card" href="/blog/accepted-domains-exchange-server-and-online/"><span class="chip c-teal">Exchange Online</span><h3>Decoding Accepted Domains in Exchange Server &amp; Exchange Online</h3><p>When a recipient address belongs to a domain you manage, what should Exchange do if it can’t find the recipient? The answer determines whether the domain…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/outlook-mapiinitialize-failed-0x80004005/"><span class="chip c-teal">Exchange Online</span><h3>Fixing “MAPIInitialize failed 0x80004005” with Outlook (Click‑to‑Run) on Windows 11 — What worked for us</h3><p>In this case, an application calling Outlook’s MAPI interface returned 0x80004005. Windows also reported that there was no default mail client. Here’s how…</p><span class="more">Read article</span></a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">© 2026 Md Sajid Hossain · Hossain Labs</p>
+    <nav aria-label="Footer">
+      <a href="/blog/">Blog</a><a href="/feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a>
+      <a href="https://www.upwork.com/freelancers/~01c3644f461703dbb0" rel="noopener">Upwork</a>
+      <a href="mailto:sajidhossain171007@outlook.com">Email</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

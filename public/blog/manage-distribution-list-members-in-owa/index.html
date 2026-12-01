@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage DL Members in OWA Without Allowing DL Creation – A Practical Solution | Hossain Labs</title>
+<meta name="description" content="A group owner needs to update membership in Outlook on the web. Granting the ability to create other groups would give the owner more access than the task…">
+<link rel="canonical" href="https://hossainlabs.pages.dev/blog/manage-distribution-list-members-in-owa/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hossain Labs">
+<meta property="og:title" content="Manage DL Members in OWA Without Allowing DL Creation – A Practical Solution | Hossain Labs">
+<meta property="og:description" content="A group owner needs to update membership in Outlook on the web. Granting the ability to create other groups would give the owner more access than the task…">
+<meta property="og:url" content="https://hossainlabs.pages.dev/blog/manage-distribution-list-members-in-owa/">
+<meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1c2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2025-06-03T10:13:00.002000+06:00"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Manage DL Members in OWA Without Allowing DL Creation \u2013 A Practical Solution", "description": "A group owner needs to update membership in Outlook on the web. Granting the ability to create other groups would give the owner more access than the task\u2026", "datePublished": "2025-06-03T10:13:00.002000+06:00", "dateModified": "2026-12-01T03:18:12.557000+06:00", "author": {"@type": "Person", "name": "Md Sajid Hossain", "url": "https://hossainlabs.pages.dev/"}, "publisher": {"@type": "Person", "name": "Md Sajid Hossain"}, "mainEntityOfPage": "https://hossainlabs.pages.dev/blog/manage-distribution-list-members-in-owa/", "keywords": "Exchange Online, Outlook, PowerShell", "image": "https://hossainlabs.pages.dev/assets/og.png"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#0b7a75"/><path d="M9 8v14M21 8v14M9 15h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4.5h6.5v6.5z" fill="#d6345b"/></svg><span>Hossain Labs</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#expertise">Expertise</a><a href="/#services">Services</a><a href="/#experience">Experience</a><a href="/blog/" aria-current=page>Blog</a><a class="cta" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="article-head"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="/topics/exchange-online/">Exchange Online</a></p>
+  <div class="chips"><a href="/topics/exchange-online/">Exchange Online</a><a href="/topics/outlook/">Outlook</a><a href="/topics/powershell/">PowerShell</a></div>
+  <h1>Manage DL Members in OWA Without Allowing DL Creation – A Practical Solution</h1>
+  <div class="meta"><span>By Md Sajid Hossain</span><span>3 June 2025</span><span>Updated 1 December 2026</span><span>2 min read</span></div>
+</div></header>
+<div class="wrap layout">
+  <div>
+    <div class="prose"><div><p>A group owner needs to update membership in Outlook on the web. Granting the ability to create other groups would give the owner more access than the task requires. This example separates those two permissions.</p><div>
+<h2 id="the-challenge">The Challenge</h2>
+<p>A client recently encountered a problem where a user was unable to manage Distribution Group (DG) members via OWA. After some investigation, we discovered that the <span style="color:#BA1A1A">MyDistributionGroups</span> role was not included in their role assignment policy.</p>
+<p>While enabling this role would solve the immediate issue, it comes with a significant drawback: it also grants the user the ability to create and delete DLs. For organizations with strict governance policies or those that prefer centralized DL creation, this isn't an ideal scenario.</p>
+<h2 id="the-goal">The Goal</h2>
+<p>Our objective was clear: Allow users to manage existing Distribution Group (DG) members in OWA, but definitively block them from creating or deleting new DLs.</p>
+<h2 id="the-solution-create-a-custom-role">The Solution: Create a Custom Role</h2>
+<p>The power of Exchange Online's Role-Based Access Control (RBAC) came to the rescue! Here’s how we solved it, step-by-step:</p>
+<h3 id="1-create-a-custom-management-role">1. Create a Custom Management Role</h3>
+<p>We started by creating a new custom management role, basing it on the <span style="color:#BA1A1A">MyDistributionGroups</span> role. This gives us a copy of all its permissions, which we can then modify.</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">New-ManagementRole</span> <span class="t-param">-Name</span> “<span class="t-cmd">Edit-Existing</span>-DG-Only” <span class="t-param">-Parent</span> MyDistributionGroups</code></pre></div>
+<h3 id="2-remove-unwanted-cmdlets">2. Remove Unwanted Cmdlets</h3>
+<p>Next, we removed the specific cmdlets that allow for DL creation and deletion from our newly created custom role. This is the core of our solution!</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Remove-ManagementRoleEntry</span> <span class="t-cmd">Edit-Existing</span>-DG-Only\<span class="t-cmd">New-DistributionGroup</span>
+<span class="t-cmd">Remove-ManagementRoleEntry</span> <span class="t-cmd">Edit-Existing</span>-DG-Only\<span class="t-cmd">Remove-DistributionGroup</span></code></pre></div>
+<h3 id="3-verify-the-entries">3. Verify the Entries</h3>
+<p>It’s always good practice to verify your changes. This command helps ensure that the creation and deletion rights are indeed gone from your custom role.</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Get-ManagementRoleEntry</span> <span class="t-cmd">Edit-Existing</span>-DG-Only*</code></pre></div>
+<p>You should see that <span style="color:#BA1A1A">New-DistributionGroup</span> and <span style="color:#BA1A1A">Remove-DistributionGroup</span> are no longer listed for this role.</p>
+<h3 id="4-create-a-new-role-assignment-policy">4. Create a New Role Assignment Policy</h3>
+<p>Now, we create a new role assignment policy. This policy will include our custom role along with other standard user roles that provide essential OWA functionalities (like managing contact information, retention policies, etc.).</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">New-RoleAssignmentPolicy</span> <span class="t-param">-Name</span> “DG-Management-<span class="t-cmd">Members-Only</span>” <span class="t-param">-Roles</span> <span class="t-cmd">Edit-Existing</span>-DG-Only, MyContactInformation, MyRetentionPolicies, MyMailSubscriptions, MyTextMessaging, MyVoiceMail, MyDistributionGroupMembership, MyProfileInformation</code></pre></div>
+<p><strong>Note:</strong> <span style="color:#BA1A1A">MyDistributionGroupMembership</span> is important for users to manage their own membership in DGs, which is often desired.</p>
+<h3 id="5-assign-the-new-policy-to-a-mailbox">5. Assign the New Policy to a Mailbox</h3>
+<p>To apply this policy to a specific user, use the <span style="color:#BA1A1A">Set-Mailbox</span> cmdlet:</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Set-Mailbox</span> –Identity john@contoso.com <span class="t-param">-RoleAssignmentPolicy</span> DG-Management-<span class="t-cmd">Members-Only</span></code></pre></div>
+<p>Remember to replace <span style="color:#BA1A1A">john@contoso.com</span> with the actual user's email address.</p>
+<h3 id="6-apply-to-all-mailboxes-if-needed">6. Apply to All Mailboxes (If Needed)</h3>
+<p>For larger deployments, you can apply this new policy to all existing user mailboxes:</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Get-Mailbox</span> <span class="t-param">-RecipientTypeDetails</span> UserMailbox <span class="t-param">-ResultSize</span> Unlimited | <span class="t-cmd">Set-Mailbox</span> <span class="t-param">-RoleAssignmentPolicy</span> DG-Management-<span class="t-cmd">Members-Only</span></code></pre></div>
+<h3 id="7-set-as-the-default-policy-optional">7. Set as the Default Policy (Optional)</h3>
+<p>To ensure that newly created mailboxes automatically inherit this policy, you can set it as the default role assignment policy for your organization:</p>
+<div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Set-RoleAssignmentPolicy</span> <span class="t-param">-Identity</span> DG-Management-<span class="t-cmd">Members-Only</span> <span class="t-param">-IsDefault</span></code></pre></div>
+<h2 id="result-success">Result: Success!</h2>
+<p>With these steps implemented, the user can now confidently manage Distribution List members directly from Outlook Web App, just as required, but without any ability to create new groups or delete existing ones.</p>
+</div><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/exchange/permissions-exo/role-assignment-policies" rel="noopener" target="_blank">Role assignment policies in Exchange Online</a></li></ul></section></div></div>
+    <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
+      <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
+      <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>
+    <nav class="pager" aria-label="More articles"><a href="/blog/powershell-basics-microsoft-365-conditions-and-loops/"><small>Previous article</small>PowerShell Basics for Office 365 Administration (Episode 4): Conditional Logic and Looping Structures</a><a class="next" href="/blog/primary-and-archive-mailbox-statistics/"><small>Next article</small>Unveiling Primary Mailbox Statistics</a></nav>
+  </div>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-challenge">The Challenge</a></li><li><a href="#the-goal">The Goal</a></li><li><a href="#the-solution-create-a-custom-role">The Solution: Create a Custom Role</a></li><li><a href="#result-success">Result: Success!</a></li><li><a href="#references">References</a></li></ol></aside>
+</div>
+</article>
+<section class="band related"><div class="wrap"><h2 class="section" style="font-size:30px">Related articles</h2><div class="cards"><a class="post-card" href="/blog/address-book-policies-segment-global-address-list/"><span class="chip c-teal">Exchange Online</span><h3>Segmenting the Global Address List in Multi-Domain Office 365 Tenants with Address Book Policies</h3><p>Two business units share a Microsoft 365 tenant, but each wants a different address list in Outlook. Start by defining which recipients each group of…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/company-holiday-calendar-exchange-online/"><span class="chip c-teal">Exchange Online</span><h3>Setting Up a Company Holiday Calendar: A Step-by-Step Guide</h3><p>A shared holiday calendar gives staff one place to check office closures. Decide who can update it and who only needs to read it before you assign…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/restrict-personal-bookings-page-powershell/"><span class="chip c-teal">Exchange Online</span><h3>How to Restrict Personal Booking Page Creation for Specific Users in Exchange using PowerShell</h3><p>Only a specific group of staff should be able to create personal booking pages. Define that group first, then check the result with one included user and…</p><span class="more">Read article</span></a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">© 2026 Md Sajid Hossain · Hossain Labs</p>
+    <nav aria-label="Footer">
+      <a href="/blog/">Blog</a><a href="/feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a>
+      <a href="https://www.upwork.com/freelancers/~01c3644f461703dbb0" rel="noopener">Upwork</a>
+      <a href="mailto:sajidhossain171007@outlook.com">Email</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

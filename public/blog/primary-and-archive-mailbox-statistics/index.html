@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unveiling Primary Mailbox Statistics | Hossain Labs</title>
+<meta name="description" content="A mailbox storage report should tell you which mailboxes are largest and how many items they contain. Check primary and archive usage separately before…">
+<link rel="canonical" href="https://hossainlabs.pages.dev/blog/primary-and-archive-mailbox-statistics/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hossain Labs">
+<meta property="og:title" content="Unveiling Primary Mailbox Statistics | Hossain Labs">
+<meta property="og:description" content="A mailbox storage report should tell you which mailboxes are largest and how many items they contain. Check primary and archive usage separately before…">
+<meta property="og:url" content="https://hossainlabs.pages.dev/blog/primary-and-archive-mailbox-statistics/">
+<meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1c2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2025-06-03T10:32:00.001000+06:00"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Unveiling Primary Mailbox Statistics", "description": "A mailbox storage report should tell you which mailboxes are largest and how many items they contain. Check primary and archive usage separately before\u2026", "datePublished": "2025-06-03T10:32:00.001000+06:00", "dateModified": "2026-12-01T03:18:06.514000+06:00", "author": {"@type": "Person", "name": "Md Sajid Hossain", "url": "https://hossainlabs.pages.dev/"}, "publisher": {"@type": "Person", "name": "Md Sajid Hossain"}, "mainEntityOfPage": "https://hossainlabs.pages.dev/blog/primary-and-archive-mailbox-statistics/", "keywords": "Exchange Online, PowerShell", "image": "https://hossainlabs.pages.dev/assets/og.png"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#0b7a75"/><path d="M9 8v14M21 8v14M9 15h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4.5h6.5v6.5z" fill="#d6345b"/></svg><span>Hossain Labs</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#expertise">Expertise</a><a href="/#services">Services</a><a href="/#experience">Experience</a><a href="/blog/" aria-current=page>Blog</a><a class="cta" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="article-head"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="/topics/exchange-online/">Exchange Online</a></p>
+  <div class="chips"><a href="/topics/exchange-online/">Exchange Online</a><a href="/topics/powershell/">PowerShell</a></div>
+  <h1>Unveiling Primary Mailbox Statistics</h1>
+  <div class="meta"><span>By Md Sajid Hossain</span><span>3 June 2025</span><span>Updated 1 December 2026</span><span>1 min read</span></div>
+</div></header>
+<div class="wrap layout">
+  <div>
+    <div class="prose"><div><p>A mailbox storage report should tell you which mailboxes are largest and how many items they contain. Check primary and archive usage separately before combining the results.</p><h2 id="check-one-primary-mailbox">Check one primary mailbox</h2><p>Connect to Exchange Online PowerShell and substitute the mailbox address. ItemCount and TotalItemSize describe the store you queried.</p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Get-EXOMailboxStatistics</span> <span class="t-param">-Identity</span> user@contoso.com |
+    <span class="t-cmd">Select-Object</span> DisplayName, ItemCount, TotalItemSize</code></pre></div><h2 id="check-the-archive">Check the archive</h2><p>For an active archive, add the switch to the statistics command itself. Selecting users who have an archive is only the first step.</p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Get-EXOMailboxStatistics</span> <span class="t-param">-Identity</span> user@contoso.com <span class="t-param">-Archive</span> |
+    <span class="t-cmd">Select-Object</span> DisplayName, ItemCount, TotalItemSize</code></pre></div><h2 id="export-the-report">Export the report</h2><p>This example writes one row per store in the current directory. The address and Store columns let you compare a user’s two rows. TotalItemSize is exported as displayed text. Sorting that text alphabetically will not rank mailboxes by size.</p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-var">$mailboxes</span> = <span class="t-cmd">Get-EXOMailbox</span> <span class="t-param">-RecipientTypeDetails</span> UserMailbox <span class="t-param">-ResultSize</span> Unlimited <span class="t-param">-Properties</span> ArchiveStatus
+<span class="t-var">$rows</span> = <span class="t-kw">foreach</span> (<span class="t-var">$mailbox</span> <span class="t-kw">in</span> <span class="t-var">$mailboxes</span>) {
+    <span class="t-var">$address</span> = <span class="t-var">$mailbox</span>.PrimarySmtpAddress.ToString()
+    <span class="t-var">$stores</span> = @(<span class="t-str">'Primary'</span>)
+    <span class="t-kw">if</span> (<span class="t-var">$mailbox</span>.ArchiveStatus <span class="t-op">-eq</span> <span class="t-str">'Active'</span>) { <span class="t-var">$stores</span> += <span class="t-str">'Archive'</span> }
+    <span class="t-kw">foreach</span> (<span class="t-var">$store</span> <span class="t-kw">in</span> <span class="t-var">$stores</span>) {
+        <span class="t-var">$params</span> = @{ Identity = <span class="t-var">$address</span>; ErrorAction = <span class="t-str">'Stop'</span> }
+        <span class="t-kw">if</span> (<span class="t-var">$store</span> <span class="t-op">-eq</span> <span class="t-str">'Archive'</span>) { <span class="t-var">$params</span>.Archive = <span class="t-var">$true</span> }
+        <span class="t-kw">try</span> {
+            <span class="t-var">$stats</span> = <span class="t-cmd">Get-EXOMailboxStatistics</span> @params
+            [pscustomobject]@{ Address = <span class="t-var">$address</span>; Store = <span class="t-var">$store</span>; Items = <span class="t-var">$stats</span>.ItemCount; Size = <span class="t-var">$stats</span>.TotalItemSize }
+        } <span class="t-kw">catch</span> {
+            <span class="t-cmd">Write-Warning</span> <span class="t-str">"Could not read $store for $address. $($_.Exception.Message)"</span>
+        }
+    }
+}
+<span class="t-var">$rows</span> | <span class="t-cmd">Export-Csv</span> <span class="t-param">-Path</span> ./MailboxStorage.csv <span class="t-param">-NoTypeInformation</span></code></pre></div><p>Check the warnings and compare one user’s CSV rows with the individual queries above. A missing row does not mean the mailbox contains no data.</p><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-exomailboxstatistics" rel="noopener" target="_blank">Mailbox statistics and the Archive switch</a></li></ul></section></div></div>
+    <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
+      <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
+      <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>
+    <nav class="pager" aria-label="More articles"><a href="/blog/manage-distribution-list-members-in-owa/"><small>Previous article</small>Manage DL Members in OWA Without Allowing DL Creation – A Practical Solution</a><a class="next" href="/blog/bulk-hard-match-entra-id-users-after-ad-rebuild/"><small>Next article</small>Bulk Hard-Matching Entra ID Users After an On-Premises AD Rebuild</a></nav>
+  </div>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#check-one-primary-mailbox">Check one primary mailbox</a></li><li><a href="#check-the-archive">Check the archive</a></li><li><a href="#export-the-report">Export the report</a></li><li><a href="#references">References</a></li></ol></aside>
+</div>
+</article>
+<section class="band related"><div class="wrap"><h2 class="section" style="font-size:30px">Related articles</h2><div class="cards"><a class="post-card" href="/blog/hybrid-exchange-primary-address-stuck-on-onmicrosoft/"><span class="chip c-teal">Entra ID and Intune</span><h3>Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange</h3><p>Stuck with alias@domain.onmicrosoft.com as a synced user&#x27;s primary address? Here&#x27;s how to fix it.</p><span class="more">Read article</span></a><a class="post-card" href="/blog/manage-distribution-list-members-in-owa/"><span class="chip c-teal">Exchange Online</span><h3>Manage DL Members in OWA Without Allowing DL Creation – A Practical Solution</h3><p>A group owner needs to update membership in Outlook on the web. Granting the ability to create other groups would give the owner more access than the task…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/powershell-basics-microsoft-365-connect-graph-exchange/"><span class="chip c-teal">Exchange Online</span><h3>PowerShell Basics for Office 365 Administration (Episode 2)</h3><p>Choose the module for the task before opening a session. This walkthrough covers the connection you need for directory queries and the separate connection…</p><span class="more">Read article</span></a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">© 2026 Md Sajid Hossain · Hossain Labs</p>
+    <nav aria-label="Footer">
+      <a href="/blog/">Blog</a><a href="/feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a>
+      <a href="https://www.upwork.com/freelancers/~01c3644f461703dbb0" rel="noopener">Upwork</a>
+      <a href="mailto:sajidhossain171007@outlook.com">Email</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

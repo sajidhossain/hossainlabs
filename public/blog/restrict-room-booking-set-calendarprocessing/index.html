@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure and Efficient Room Scheduling: Restricting Access with Set-CalendarProcessing | Hossain Labs</title>
+<meta name="description" content="A meeting room should accept requests from one group and handle everyone else differently. Read the current booking policy first, then test with a member…">
+<link rel="canonical" href="https://hossainlabs.pages.dev/blog/restrict-room-booking-set-calendarprocessing/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hossain Labs">
+<meta property="og:title" content="Secure and Efficient Room Scheduling: Restricting Access with Set-CalendarProcessing | Hossain Labs">
+<meta property="og:description" content="A meeting room should accept requests from one group and handle everyone else differently. Read the current booking policy first, then test with a member…">
+<meta property="og:url" content="https://hossainlabs.pages.dev/blog/restrict-room-booking-set-calendarprocessing/">
+<meta property="og:image" content="https://hossainlabs.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1c2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Hossain Labs" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2025-04-29T09:42:00.003000+06:00"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Secure and Efficient Room Scheduling: Restricting Access with Set-CalendarProcessing", "description": "A meeting room should accept requests from one group and handle everyone else differently. Read the current booking policy first, then test with a member\u2026", "datePublished": "2025-04-29T09:42:00.003000+06:00", "dateModified": "2026-12-01T03:20:47.543000+06:00", "author": {"@type": "Person", "name": "Md Sajid Hossain", "url": "https://hossainlabs.pages.dev/"}, "publisher": {"@type": "Person", "name": "Md Sajid Hossain"}, "mainEntityOfPage": "https://hossainlabs.pages.dev/blog/restrict-room-booking-set-calendarprocessing/", "keywords": "Exchange Online, PowerShell", "image": "https://hossainlabs.pages.dev/assets/og.png"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#0b7a75"/><path d="M9 8v14M21 8v14M9 15h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4.5h6.5v6.5z" fill="#d6345b"/></svg><span>Hossain Labs</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#expertise">Expertise</a><a href="/#services">Services</a><a href="/#experience">Experience</a><a href="/blog/" aria-current=page>Blog</a><a class="cta" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="article-head"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="/topics/exchange-online/">Exchange Online</a></p>
+  <div class="chips"><a href="/topics/exchange-online/">Exchange Online</a><a href="/topics/powershell/">PowerShell</a></div>
+  <h1>Secure and Efficient Room Scheduling: Restricting Access with Set-CalendarProcessing</h1>
+  <div class="meta"><span>By Md Sajid Hossain</span><span>29 April 2025</span><span>Updated 1 December 2026</span><span>2 min read</span></div>
+</div></header>
+<div class="wrap layout solo">
+  <div>
+    <div class="prose"><div><p>A meeting room should accept requests from one group and handle everyone else differently. Read the current booking policy first, then test with a member and a nonmember.</p><p><strong>Scenario: Ensuring Only Authorized Groups Can Book Rooms</strong></p><p>Let's consider a scenario where you need to ensure that only members of a designated distribution list or a mail-enabled security group can successfully book a particular room mailbox.</p><p><strong>Step-by-Step Configuration:</strong></p><p>To configure the room mailbox to exclusively accept booking requests from the defined group, use the <code>Set-CalendarProcessing</code> cmdlet with the following parameters:</p><ul>
+<li>
+<p><strong>For a Distribution List:</strong> If you want to limit bookings to a specific distribution list, use this command:</p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Set-CalendarProcessing</span> <span class="t-param">-Identity</span> <span class="t-str">"RoomMailbox"</span> <span class="t-param">-AutomateProcessing</span> AutoAccept <span class="t-param">-BookInPolicy</span> <span class="t-str">"DistributionList"</span> <span class="t-param">-AllBookInPolicy</span> <span class="t-var">$false</span></code></pre></div>
+<p>Here, <code>-BookInPolicy</code> specifies the distribution list, and <code>-AllBookInPolicy $false</code> ensures that only members of this list are allowed to book automatically.</p>
+</li>
+<li>
+<p><strong>For a Mail-Enabled Security Group:</strong> To restrict bookings to a mail-enabled security group, execute this command:</p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Set-CalendarProcessing</span> <span class="t-param">-Identity</span> <span class="t-str">"RoomMailbox"</span> <span class="t-param">-AutomateProcessing</span> AutoAccept <span class="t-param">-BookInPolicy</span> <span class="t-str">"MailEnabledSecurityGroup"</span> <span class="t-param">-AllBookInPolicy</span> <span class="t-var">$false</span></code></pre></div>
+<p>Similar to the distribution list scenario, <code>-BookInPolicy</code> identifies the security group, and <code>-AllBookInPolicy $false</code> enforces the restriction.</p>
+</li>
+</ul><p>Once these commands are executed, only individuals who are members of the specified distribution list or mail-enabled security group will be able to successfully book the "RoomMailbox". All booking attempts from users outside these groups will be automatically declined by the system.</p><p><strong>Extending Functionality:</strong></p><ul>
+<li>
+<p><strong>Customizing the Decline Message:</strong> You can provide a more informative message to users whose bookings are declined:</p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Set-CalendarProcessing</span> <span class="t-param">-Identity</span> <span class="t-str">"RoomMailbox"</span> <span class="t-param">-AddAdditionalResponse</span> <span class="t-var">$true</span> <span class="t-param">-AdditionalResponse</span> <span class="t-str">"Your room booking request was not approved as you are not a member of the authorized booking group."</span></code></pre></div>
+</li>
+<li>
+<p><strong>Allowing Specific Users to Request Approval:</strong> In situations where certain users need to request bookings even if they are not part of the authorized group, you can designate them to require approval:</p><div class="code"><div class="code-bar">PowerShell<button aria-label="Copy code" class="copy" type="button">Copy</button></div><pre><code class="lang-powershell"><span class="t-cmd">Set-CalendarProcessing</span> <span class="t-param">-Identity</span> <span class="t-str">"RoomMailbox"</span> <span class="t-param">-RequestOutOfPolicy</span> User1,User2 <span class="t-param">-ResourceDelegates</span> <span class="t-str">"delegateuser"</span></code></pre></div>
+<p>In this example, <code>User1</code> and <code>User2</code> can submit requests that will then need to be approved by the user(s) specified in <code>-ResourceDelegates</code>.</p>
+</li>
+</ul><p><strong>Conclusion:</strong></p><p>Implementing booking restrictions on room mailboxes using the <code>Set-CalendarProcessing</code> cmdlet is a vital step in maintaining control over shared resources in Microsoft 365. By limiting access to specific groups and utilizing options for custom messages and approval workflows, organizations can ensure efficient and secure management of their meeting spaces.</p><section aria-label="References"><h2 id="references">References</h2><ul><li><a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing" rel="noopener" target="_blank">Set-CalendarProcessing (ExchangePowerShell)</a></li></ul></section></div></div>
+    <section class="author" aria-label="About the author"><div class="avatar" aria-hidden="true">SH</div>
+      <div><h2>Md Sajid Hossain</h2><p>Modern Workplace &amp; Data Security Engineer in Dhaka. Microsoft 365, Purview, Entra ID and Exchange, from real tenants and support cases.</p>
+      <a href="/#contact">Work with me</a> · <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a></div></section>
+    <nav class="pager" aria-label="More articles"><a href="/blog/recover-deleted-email-exchange-online-powershell/"><small>Previous article</small>Recovering Deleted Email Messages in Exchange Online Using PowerShell</a><a class="next" href="/blog/clean-up-recoverable-items-folder/"><small>Next article</small>Clean up the Recoverable Items Folder in Exchange Online</a></nav>
+  </div>
+  
+</div>
+</article>
+<section class="band related"><div class="wrap"><h2 class="section" style="font-size:30px">Related articles</h2><div class="cards"><a class="post-card" href="/blog/hybrid-exchange-primary-address-stuck-on-onmicrosoft/"><span class="chip c-teal">Entra ID and Intune</span><h3>Fixing Synced User Aliases Stuck on onmicrosoft.com in Hybrid Exchange</h3><p>Stuck with alias@domain.onmicrosoft.com as a synced user&#x27;s primary address? Here&#x27;s how to fix it.</p><span class="more">Read article</span></a><a class="post-card" href="/blog/primary-and-archive-mailbox-statistics/"><span class="chip c-teal">Exchange Online</span><h3>Unveiling Primary Mailbox Statistics</h3><p>A mailbox storage report should tell you which mailboxes are largest and how many items they contain. Check primary and archive usage separately before…</p><span class="more">Read article</span></a><a class="post-card" href="/blog/manage-distribution-list-members-in-owa/"><span class="chip c-teal">Exchange Online</span><h3>Manage DL Members in OWA Without Allowing DL Creation – A Practical Solution</h3><p>A group owner needs to update membership in Outlook on the web. Granting the ability to create other groups would give the owner more access than the task…</p><span class="more">Read article</span></a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">© 2026 Md Sajid Hossain · Hossain Labs</p>
+    <nav aria-label="Footer">
+      <a href="/blog/">Blog</a><a href="/feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/sajid-hossain/" rel="noopener">LinkedIn</a>
+      <a href="https://www.upwork.com/freelancers/~01c3644f461703dbb0" rel="noopener">Upwork</a>
+      <a href="mailto:sajidhossain171007@outlook.com">Email</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
